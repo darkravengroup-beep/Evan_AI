@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimpleFit Kendari — Nutrition AI Hub (Cyberpunk Glass)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Rajdhani", Arial, sans-serif;
+      background-color: #060312;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cyberpunk Neon Ambient Glow + Subtle Cyber Grid */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 0, 128, 0.38), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(0, 240, 255, 0.35), transparent 36%),
+        radial-gradient(circle at 75% 84%, rgba(168, 85, 247, 0.34), transparent 40%),
+        radial-gradient(circle at 22% 82%, rgba(250, 204, 21, 0.18), transparent 34%),
+        linear-gradient(135deg, #060312 0%, #0d0724 52%, #071326 100%);
+      filter: blur(18px);
+      transform: scale(1.06);
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 128, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .workspace {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 940px;
+      height: 86vh;
+      max-height: 780px;
+      display: flex;
+      gap: 14px;
+      padding: 0 14px;
+    }
+
+    /* Left Collapsible Glass Sidebar */
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: rgba(14, 10, 34, 0.62);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 0, 128, 0.36);
+      border-radius: 20px;
+      box-shadow:
+        0 0 28px rgba(255, 0, 128, 0.16),
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: width 0.25s ease, opacity 0.2s ease;
+    }
+
+    .workspace.sidebar-closed .sidebar {
+      width: 0;
+      opacity: 0;
+      border-width: 0;
+      pointer-events: none;
+    }
+
+    .sidebar-top {
+      padding: 15px 14px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: #00f0ff;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+      white-space: nowrap;
+    }
+
+    .new-chat-btn {
+      padding: 6px 11px;
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff007f, #00f0ff);
+      color: #05030f;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 0, 127, 0.45);
+      white-space: nowrap;
+    }
+
+    .history-list {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.18s ease;
+    }
+
+    .history-item:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .history-item.active {
+      background: linear-gradient(90deg, rgba(255, 0, 128, 0.22), rgba(0, 240, 255, 0.18));
+      border-color: rgba(0, 240, 255, 0.6);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+    }
+
+    /* Main Cyberpunk Glass Chat Shell */
+    .chat-shell {
+      flex: 1;
+      min-width: 0;
+      background: rgba(14, 12, 34, 0.56);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(0, 240, 255, 0.36);
+      border-radius: 22px;
+      box-shadow:
+        0 0 40px rgba(0, 240, 255, 0.16),
+        0 0 24px rgba(255, 0, 128, 0.14),
+        0 24px 64px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .header {
+      padding: 15px 18px;
+      background: linear-gradient(90deg, rgba(255, 0, 128, 0.18), rgba(139, 92, 246, 0.14), rgba(0, 240, 255, 0.16));
+      border-bottom: 1px solid rgba(255, 0, 128, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 0, 128, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ff2a9d;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(255, 0, 128, 0.25);
+      flex-shrink: 0;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #00f0ff;
+      box-shadow: 0 0 10px #00f0ff, 0 0 20px rgba(0, 240, 255, 0.8);
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+    }
+
+    .header-sub {
+      font-size: 11px;
+      color: #f5d0fe;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-hub {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 8px;
+      color: #05030f;
+      background: linear-gradient(135deg, #facc15, #00f0ff);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .bubble {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.52;
+      white-space: pre-wrap;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(0, 240, 255, 0.34);
+      border-left: 3px solid #00f0ff;
+      color: #f1f5f9;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(0, 240, 255, 0.08);
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(255, 0, 128, 0.28), rgba(139, 92, 246, 0.28));
+      border: 1px solid rgba(255, 42, 157, 0.55);
+      border-right: 3px solid #ff2a9d;
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 0 20px rgba(255, 0, 128, 0.2);
+    }
+
+    .wa-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #05030f;
+      background: linear-gradient(135deg, #facc15, #00f0ff);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+
+    .input-dock {
+      padding: 12px 14px;
+      background: rgba(8, 5, 22, 0.72);
+      border-top: 1px solid rgba(255, 0, 128, 0.25);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .input-bubble-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.44);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 0 22px rgba(255, 0, 128, 0.16);
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 13.5px;
+      outline: none;
+      padding: 6px 4px;
+    }
+
+    input::placeholder {
+      color: rgba(245, 208, 254, 0.56);
+    }
+
+    .send-btn {
+      padding: 9px 17px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #ff007f, #00f0ff);
+      color: #05030f;
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.45);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 720px) {
+      .workspace {
+        height: 92vh;
+        padding: 0 10px;
+      }
+      .sidebar {
+        position: absolute;
+        left: 10px;
+        top: 0;
+        bottom: 0;
+        z-index: 20;
+        background: rgba(10, 6, 26, 0.94);
+      }
+      .workspace.sidebar-closed .sidebar {
+        width: 0;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="cyber-grid"></div>
+  <div id="workspace" class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-title">Chat History</div>
+        <button id="new-chat-btn" class="new-chat-btn" type="button">+ Baru</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </aside>
+
+    <main class="chat-shell">
+      <div class="header">
+        <div class="header-left">
+          <button id="toggle-sidebar-btn" class="toggle-btn" type="button" title="Buka / Tutup History">☰</button>
+          <div class="pulse-dot"></div>
+          <div>
+            <div class="header-title">SimpleFit Kendari</div>
+            <div class="header-sub">Komunitas Sehat &amp; Olahraga • Weight &amp; Sport Nutrition • Evan</div>
+          </div>
+        </div>
+        <div class="badge-hub">Nutrition AI Hub</div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="chat-form" class="input-dock">
+        <div class="input-bubble-wrap">
+          <input id="prompt-input" type="text" placeholder="Ketik pesan apa saja atau tanya soal nutrition..." autocomplete="off" required />
+          <button id="send-btn" class="send-btn" type="submit">Kirim</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "GANTI_DENGAN_URL_WEBHOOK_N8N";
+    // Ganti 628xxxxxxxxxx dengan nomor WhatsApp pribadi Evan (tanpa tanda + atau spasi)
+    const WHATSAPP_NUMBER = "628xxxxxxxxxx";
+    // Setiap berapa giliran chat (user turn) bot diajak balik menanyakan nutrition bila topik sedang di luar nutrition
+    const NUTRITION_CHECK_INTERVAL = 3;
+
+    const STORAGE_KEY = "simplefit_nutrition_hub_sessions_v1";
+    const WELCOME_MSG = "Halo! Selamat datang di SimpleFit Kendari. Silakan tanya apa saja—dan kalau mau ngobrol soal nutrition, weight management, sport nutrition, atau komunitas sehat bareng Evan, kita siap bantu!";
+
+    const workspaceEl = document.getElementById("workspace");
+    const toggleBtn = document.getElementById("toggle-sidebar-btn");
+    const newChatBtn = document.getElementById("new-chat-btn");
+    const historyListEl = document.getElementById("history-list");
+    const messagesEl = document.getElementById("messages");
+    const formEl = document.getElementById("chat-form");
+    const inputEl = document.getElementById("prompt-input");
+    const btnEl = document.getElementById("send-btn");
+
+    function loadSessions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      const firstId = crypto.randomUUID();
+      return {
+        activeId: firstId,
+        sessions: [
+          {
+            id: firstId,
+            title: "Sesi Nutrition Hub",
+            userTurns: 0,
+            messages: [{ sender: "bot", text: WELCOME_MSG, showWa: false }]
+          }
+        ]
+      };
+    }
+
+    let state = loadSessions();
+
+    function saveSessions() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getActiveSession() {
+      return state.sessions.find((s) => s.id === state.activeId) || state.sessions[0];
+    }
+
+    function renderHistoryList() {
+      historyListEl.innerHTML = "";
+      state.sessions.forEach((sess) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `history-item ${sess.id === state.activeId ? "active" : ""}`;
+        btn.textContent = sess.title || "Obrolan Baru";
+        btn.addEventListener("click", () => {
+          state.activeId = sess.id;
+          saveSessions();
+          renderHistoryList();
+          renderMessages();
+        });
+        historyListEl.appendChild(btn);
+      });
+    }
+
+    function appendMessageDom(msg) {
+      const div = document.createElement("div");
+      div.className = `bubble ${msg.sender}`;
+      div.textContent = msg.text;
+
+      if (msg.sender === "bot" && msg.showWa) {
+        const waText = encodeURIComponent("Halo Evan, saya ingin tanya detail harga & program SimpleFit / Herbalife.");
+        const link = document.createElement("a");
+        link.className = "wa-btn";
+        link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Lanjut Chat WhatsApp Evan";
+        div.appendChild(document.createElement("br"));
+        div.appendChild(link);
+      }
+
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    function renderMessages() {
+      messagesEl.innerHTML = "";
+      const active = getActiveSession();
+      active.messages.forEach((m) => appendMessageDom(m));
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      workspaceEl.classList.toggle("sidebar-closed");
+    });
+
+    newChatBtn.addEventListener("click", () => {
+      const newId = crypto.randomUUID();
+      state.sessions.unshift({
+        id: newId,
+        title: "Obrolan Baru",
+        userTurns: 0,
+        messages: [{ sender: "bot", text: WELCOME_MSG, showWa: false }]
+      });
+      state.activeId = newId;
+      saveSessions();
+      renderHistoryList();
+      renderMessages();
+    });
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const active = getActiveSession();
+      active.userTurns = (active.userTurns || 0) + 1;
+      if (active.title === "Sesi Nutrition Hub" || active.title === "Obrolan Baru") {
+        active.title = text.slice(0, 28);
+      }
+
+      const asksPrice = /harga|berapa|biaya|paket|diskon|beli|order|price|cost/i.test(text);
+      const userMsg = { sender: "user", text, showWa: false };
+      active.messages.push(userMsg);
+      saveSessions();
+      renderHistoryList();
+      appendMessageDom(userMsg);
+
+      inputEl.value = "";
+      btnEl.disabled = true;
+      const loadingEl = appendMessageDom({ sender: "bot", text: "Sedang menyiapkan respons...", showWa: false });
+
+      const shouldPromptNutritionCheck = active.userTurns > 0 && (active.userTurns % NUTRITION_CHECK_INTERVAL === 0);
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            sessionId: active.id,
+            turnCount: active.userTurns,
+            remindNutrition: shouldPromptNutritionCheck
+          })
+        });
+        const data = await res.json();
+        const reply = data.reply || "Tidak ada balasan dari server.";
+        loadingEl.remove();
+        const botMsg = { sender: "bot", text: reply, showWa: asksPrice || /whatsapp|wa/i.test(reply) };
+        active.messages.push(botMsg);
+        saveSessions();
+        appendMessageDom(botMsg);
+      } catch (err) {
+        loadingEl.textContent = "Gagal terhubung ke server.";
+      } finally {
+        btnEl.disabled = false;
+        inputEl.focus();
+      }
+    });
+
+    renderHistoryList();
+    renderMessages();
+  </script>
+</body>
+</html>
