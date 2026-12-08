@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Fit — Fresh Botanic Glass AI Wellness</title>
-  <!-- Custom SVG Favicon ("SF" Fresh Botanic Glass Emblem) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316a34a'/%3E%3Cstop offset='55%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23eef7f1'/%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='27' fill='url(%23g)'%3ESF%3C/text%3E%3C/svg%3E" />
+  <title>Simple Fit — 3D Crystal Botanic Glass AI Wellness</title>
+  <!-- Custom SVG Favicon featuring Simple Fit's 3-Diamond Mark -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F5F3EA'/%3E%3Cg fill='%231F6230'%3E%3Crect x='26' y='8' width='17' height='17' rx='2.5' transform='rotate(45 26 8)'/%3E%3Crect x='40' y='22' width='17' height='17' rx='2.5' transform='rotate(45 40 22)'/%3E%3Crect x='26' y='36' width='17' height='17' rx='2.5' transform='rotate(45 26 36)'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -15,29 +15,37 @@
     }
 
     :root {
-      --bg-daylight: #f3f9f5;
-      --bg-mint: #e4f3ea;
-      --botanical-forest: #14532d;
-      --botanical-emerald: #15803d;
-      --botanical-sage: #22c55e;
-      --botanical-teal: #0f766e;
-      --botanical-terracotta: #d97706;
-      --text-primary: #0f291e;
-      --text-secondary: #3f5e4e;
-      --text-muted: #647f71;
-      --glass-surface: rgba(255, 255, 255, 0.62);
-      --glass-surface-strong: rgba(255, 255, 255, 0.82);
-      --glass-border: rgba(20, 83, 45, 0.14);
-      --glass-highlight: rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 14px 36px rgba(20, 83, 45, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      /* Official Simple Fit Brand Palette */
+      --brand-green: #1F6230;
+      --warm-cream: #F5F3EA;
+      --sage: #A8B99F;
+      --charcoal-green: #24332A;
+      --muted-lime: #C5D96A;
+
+      --text-primary: #1A2920;
+      --text-secondary: #374C3F;
+      --text-muted: #566E5F;
+
+      /* Ultra-Clear 20% Glassmorphism Surfaces */
+      --glass-20: rgba(255, 255, 255, 0.20);
+      --glass-20-hover: rgba(255, 255, 255, 0.32);
+      --glass-26: rgba(255, 255, 255, 0.26);
+      --glass-rim-top: rgba(255, 255, 255, 0.88);
+      --glass-rim-side: rgba(255, 255, 255, 0.45);
+      --glass-edge-dark: rgba(31, 98, 48, 0.16);
+      --glass-shadow:
+        0 18px 42px rgba(31, 98, 48, 0.12),
+        0 4px 12px rgba(36, 51, 42, 0.06),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 1px rgba(31, 98, 48, 0.08);
     }
 
     /* ============================================================
-       FRESH BOTANIC GLASS SCROLLBAR (Clean emerald-sage pill)
+       CUSTOM BOTANIC GLASS SCROLLBAR
        ============================================================ */
     * {
       scrollbar-width: thin;
-      scrollbar-color: rgba(21, 128, 61, 0.42) rgba(21, 128, 61, 0.08);
+      scrollbar-color: rgba(31, 98, 48, 0.42) rgba(255, 255, 255, 0.15);
     }
 
     ::-webkit-scrollbar {
@@ -46,29 +54,24 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: rgba(21, 128, 61, 0.08);
+      background: rgba(255, 255, 255, 0.15);
       border-radius: 999px;
       margin: 6px 0;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.68), rgba(15, 118, 110, 0.68));
+      background: linear-gradient(180deg, rgba(31, 98, 48, 0.65), rgba(168, 185, 159, 0.85));
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.6);
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(180deg, #16a34a, #0f766e);
+      background: #1F6230;
     }
 
-    ::-webkit-scrollbar-button {
-      display: none;
-      width: 0;
-      height: 0;
-    }
-
+    ::-webkit-scrollbar-button,
     ::-webkit-scrollbar-corner {
-      background: transparent;
+      display: none;
     }
 
     html, body {
@@ -76,25 +79,27 @@
       padding: 0;
       height: 100%;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: linear-gradient(160deg, #f6fbf7 0%, #e7f5ec 52%, #dff0e8 100%);
+      /* Rich Warm Cream + Sage + Muted Lime backdrop so 20% transparent glass shines clearly */
+      background: linear-gradient(145deg, #F5F3EA 0%, #E3ECE0 46%, #CEDCC9 100%);
       color: var(--text-primary);
       overflow: hidden;
     }
 
-    /* Subtle Organic Botanical Contour Mesh Overlay */
-    .botanical-mesh {
+    /* Richer Organic Color Mesh behind the 20% Glass Panels */
+    .botanical-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(circle at 14% 16%, rgba(134, 239, 172, 0.42), transparent 42%),
-        radial-gradient(circle at 86% 82%, rgba(153, 246, 228, 0.45), transparent 45%),
-        radial-gradient(circle at 55% 42%, rgba(254, 243, 199, 0.36), transparent 48%);
+        radial-gradient(circle at 15% 18%, rgba(197, 217, 106, 0.55), transparent 44%),
+        radial-gradient(circle at 85% 24%, rgba(168, 185, 159, 0.62), transparent 46%),
+        radial-gradient(circle at 76% 84%, rgba(31, 98, 48, 0.24), transparent 48%),
+        radial-gradient(circle at 22% 82%, rgba(245, 243, 234, 0.85), transparent 50%);
     }
 
-    /* Fullscreen Interactive 3D Botanical Canvas */
-    #botanical-3d-canvas {
+    /* Fullscreen Interactive 3D Simple Fit Mark & Organic Elements Canvas */
+    #sf-3d-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -117,9 +122,9 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 41, 30, 0.28);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(36, 51, 42, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 90;
       opacity: 0;
       visibility: hidden;
@@ -133,7 +138,7 @@
       pointer-events: auto;
     }
 
-    /* Frosted Glass Sidebar Drawer */
+    /* Crystal-Clear 20% Glass Sidebar Drawer */
     .glass-sidebar {
       position: fixed;
       top: 10px;
@@ -142,13 +147,13 @@
       width: 305px;
       max-width: calc(100vw - 20px);
       z-index: 100;
-      border-radius: 22px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.84), rgba(232, 246, 237, 0.88));
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid var(--glass-border);
-      border-top: 1px solid var(--glass-highlight);
-      box-shadow: 0 22px 48px rgba(20, 83, 45, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      background: rgba(245, 243, 234, 0.52);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-rim-side);
+      border-top: 1.5px solid var(--glass-rim-top);
+      box-shadow: 0 24px 54px rgba(31, 98, 48, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
       display: flex;
       flex-direction: column;
       transform: translateX(calc(-100% - 24px));
@@ -161,7 +166,7 @@
 
     .sidebar-top {
       padding: 16px;
-      border-bottom: 1px solid rgba(20, 83, 45, 0.1);
+      border-bottom: 1px solid rgba(31, 98, 48, 0.12);
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -180,48 +185,46 @@
       font-family: "Sora", sans-serif;
       font-size: 13.5px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--botanical-forest);
+      letter-spacing: 0.6px;
+      color: var(--brand-green);
     }
 
-    .sf-mini-logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
-      color: #ffffff;
+    .sf-logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: "Sora", sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+      box-shadow: 0 4px 12px rgba(31, 98, 48, 0.14);
+      flex-shrink: 0;
     }
 
     .glass-icon-btn {
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(20, 83, 45, 0.15);
-      color: var(--botanical-forest);
+      background: var(--glass-20);
+      backdrop-filter: blur(16px) saturate(175%);
+      -webkit-backdrop-filter: blur(16px) saturate(175%);
+      border: 1px solid var(--glass-rim-side);
+      border-top: 1px solid var(--glass-rim-top);
+      color: var(--brand-green);
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       transition: all 0.2s ease;
     }
 
     .glass-icon-btn:hover {
-      border-color: var(--botanical-emerald);
-      background: rgba(220, 252, 231, 0.9);
-      color: var(--botanical-emerald);
+      background: rgba(255, 255, 255, 0.42);
+      border-color: var(--brand-green);
       transform: translateY(-1px);
     }
 
@@ -229,35 +232,35 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      background: linear-gradient(135deg, #16a34a, #0d9488);
-      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, #1F6230, #2D7A41);
+      color: #F5F3EA;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(31, 98, 48, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: all 0.2s ease;
     }
 
     .new-chat-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.3);
+      box-shadow: 0 10px 24px rgba(31, 98, 48, 0.32);
     }
 
     .sidebar-search {
       width: 100%;
       padding: 9px 12px;
       border-radius: 11px;
-      border: 1px solid rgba(20, 83, 45, 0.16);
-      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.35);
       color: var(--text-primary);
       font-size: 12.5px;
       outline: none;
     }
 
     .sidebar-search:focus {
-      border-color: var(--botanical-emerald);
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+      border-color: var(--brand-green);
+      background: rgba(255, 255, 255, 0.55);
     }
 
     .sidebar-body {
@@ -273,7 +276,7 @@
       font-weight: 700;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--botanical-teal);
+      color: var(--brand-green);
       margin: 10px 4px 7px;
     }
 
@@ -289,15 +292,15 @@
       gap: 6px;
       padding: 6px 8px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid rgba(20, 83, 45, 0.1);
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       transition: all 0.18s ease;
     }
 
     .chat-row.active {
-      background: linear-gradient(135deg, rgba(187, 247, 208, 0.78), rgba(204, 251, 241, 0.78));
-      border-color: rgba(21, 128, 61, 0.42);
-      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.12);
+      background: rgba(197, 217, 106, 0.38);
+      border-color: rgba(31, 98, 48, 0.45);
+      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.1);
     }
 
     .chat-select-btn {
@@ -324,8 +327,8 @@
     .mini-chip-btn {
       padding: 4px 7px;
       border-radius: 8px;
-      border: 1px solid rgba(20, 83, 45, 0.14);
-      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.36);
       color: var(--text-secondary);
       font-size: 10.5px;
       font-weight: 600;
@@ -333,13 +336,14 @@
     }
 
     .mini-chip-btn:hover {
-      color: var(--botanical-emerald);
-      border-color: var(--botanical-emerald);
+      color: var(--brand-green);
+      border-color: var(--brand-green);
+      background: rgba(255, 255, 255, 0.65);
     }
 
     .mini-chip-btn.del:hover {
-      color: #dc2626;
-      border-color: #dc2626;
+      color: #b91c1c;
+      border-color: #b91c1c;
     }
 
     .empty-hint {
@@ -354,7 +358,7 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(15, 41, 30, 0.34);
+      background: rgba(36, 51, 42, 0.26);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -372,12 +376,11 @@
       max-width: 400px;
       padding: 20px;
       border-radius: 22px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(232, 247, 238, 0.92));
-      backdrop-filter: blur(24px) saturate(155%);
-      -webkit-backdrop-filter: blur(24px) saturate(155%);
-      border: 1px solid rgba(21, 128, 61, 0.25);
-      border-top: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 24px 54px rgba(20, 83, 45, 0.2);
+      background: rgba(245, 243, 234, 0.68);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 54px rgba(31, 98, 48, 0.22);
       animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -391,7 +394,7 @@
       font-family: "Sora", sans-serif;
       font-size: 15px;
       font-weight: 800;
-      color: var(--botanical-forest);
+      color: var(--brand-green);
     }
 
     .modal-sub {
@@ -404,8 +407,8 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(21, 128, 61, 0.28);
-      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(31, 98, 48, 0.3);
+      background: rgba(255, 255, 255, 0.55);
       color: var(--text-primary);
       font-size: 13.5px;
       outline: none;
@@ -413,8 +416,8 @@
     }
 
     .modal-input:focus {
-      border-color: var(--botanical-teal);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+      border-color: var(--brand-green);
+      background: rgba(255, 255, 255, 0.8);
     }
 
     .modal-actions {
@@ -429,23 +432,18 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(20, 83, 45, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.65);
     }
 
     .modal-btn.cancel {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.45);
       color: var(--text-secondary);
     }
 
-    .modal-btn.cancel:hover {
-      color: var(--text-primary);
-    }
-
     .modal-btn.save {
-      background: linear-gradient(135deg, #16a34a, #0d9488);
-      border-color: rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25);
+      background: linear-gradient(135deg, #1F6230, #2D7A41);
+      color: #F5F3EA;
+      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.25);
     }
 
     /* Main Stage */
@@ -459,20 +457,20 @@
       width: 100%;
     }
 
-    /* Fresh Botanic Glass Topbar */
+    /* 20% Crystal Glass Topbar */
     .topbar {
       margin: 12px 14px 0;
-      padding: 11px 16px;
-      border-radius: 18px;
+      padding: 10px 16px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(236, 250, 241, 0.64));
-      backdrop-filter: blur(22px) saturate(155%);
-      -webkit-backdrop-filter: blur(22px) saturate(155%);
-      border: 1px solid var(--glass-border);
-      border-top: 1px solid var(--glass-highlight);
+      background: var(--glass-20);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid var(--glass-rim-side);
+      border-top: 1.5px solid var(--glass-rim-top);
       box-shadow: var(--glass-shadow);
       flex-shrink: 0;
     }
@@ -484,33 +482,30 @@
     }
 
     .brand-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Sora", sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.22);
+      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      flex-shrink: 0;
     }
 
     .brand-title {
       font-family: "Sora", sans-serif;
       font-size: 15.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--botanical-forest);
+      letter-spacing: 0.6px;
+      color: var(--brand-green);
     }
 
     .brand-sub {
       font-size: 11px;
       font-weight: 600;
-      color: var(--botanical-teal);
+      color: var(--text-secondary);
     }
 
     /* Viewport */
@@ -522,7 +517,7 @@
       flex-direction: column;
     }
 
-    /* Clean, Fresh Botanic Welcome Hub */
+    /* Clean, Airy Welcome Hub */
     .hero-hub {
       margin: auto 0;
       display: flex;
@@ -539,68 +534,70 @@
     .hero-title {
       margin: 0;
       font-family: "Sora", sans-serif;
-      font-size: clamp(26px, 4.4vw, 39px);
+      font-size: clamp(32px, 6.2vw, 46px);
       font-weight: 800;
-      line-height: 1.22;
-      color: var(--botanical-forest);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      color: var(--charcoal-green);
+      text-shadow: 0 2px 16px rgba(255, 255, 255, 0.75);
     }
 
     .hero-title span {
-      background: linear-gradient(90deg, #15803d, #0d9488);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--brand-green);
     }
 
     .hero-sub {
       margin: 0;
       max-width: 510px;
       font-size: 14px;
+      font-weight: 500;
       line-height: 1.62;
       color: var(--text-secondary);
     }
 
-    /* 4 Fresh Botanic Glass Pills */
+    /* 4 Crystal-Clear 20% Glass Pills — Compact 2x2 Grid on both Desktop & Mobile */
     .quick-pills-grid {
       width: 100%;
-      max-width: 580px;
-      margin-top: 6px;
+      max-width: 520px;
+      margin-top: 4px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
       perspective: 800px;
     }
 
     .simple-glass-pill {
-      padding: 13px 16px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(235, 249, 240, 0.72));
-      backdrop-filter: blur(20px) saturate(155%);
-      -webkit-backdrop-filter: blur(20px) saturate(155%);
-      border: 1px solid var(--glass-border);
-      border-top: 1px solid var(--glass-highlight);
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: var(--glass-20);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
+      border: 1px solid var(--glass-rim-side);
+      border-top: 1.5px solid var(--glass-rim-top);
       box-shadow: var(--glass-shadow);
-      color: var(--text-primary);
-      font-size: 13px;
+      color: var(--charcoal-green);
+      font-size: 11.5px;
       font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
       transform-style: preserve-3d;
       transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .simple-glass-pill:hover {
-      border-color: rgba(21, 128, 61, 0.42);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(220, 252, 231, 0.84));
-      box-shadow: 0 14px 28px rgba(21, 128, 61, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: var(--glass-20-hover);
+      border-color: rgba(31, 98, 48, 0.45);
+      box-shadow: 0 16px 32px rgba(31, 98, 48, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
     }
 
     .simple-glass-pill.warm:hover {
-      border-color: rgba(217, 119, 6, 0.45);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(254, 243, 199, 0.8));
-      box-shadow: 0 14px 28px rgba(217, 119, 6, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: rgba(197, 217, 106, 0.28);
+      border-color: rgba(31, 98, 48, 0.45);
     }
 
     /* Chat Stream */
@@ -617,23 +614,23 @@
     .msg-bubble {
       max-width: 82%;
       padding: 13px 16px;
-      border-radius: 19px;
+      border-radius: 20px;
       font-size: 13.5px;
       line-height: 1.65;
       overflow-wrap: anywhere;
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
     }
 
     .msg-bubble.bot {
       align-self: flex-start;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(238, 250, 242, 0.82));
-      border: 1px solid rgba(20, 83, 45, 0.14);
-      border-top: 1px solid rgba(255, 255, 255, 0.92);
-      border-left: 3.5px solid var(--botanical-emerald);
+      background: var(--glass-26);
+      border: 1px solid var(--glass-rim-side);
+      border-top: 1.5px solid var(--glass-rim-top);
+      border-left: 3.5px solid var(--brand-green);
       border-bottom-left-radius: 6px;
       color: var(--text-primary);
-      box-shadow: 0 10px 26px rgba(20, 83, 45, 0.08);
+      box-shadow: var(--glass-shadow);
     }
 
     .msg-bubble.bot p {
@@ -644,13 +641,38 @@
       margin-bottom: 0;
     }
 
+    .bot-msg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .copy-msg-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .copy-msg-btn:hover {
+      background: rgba(255, 255, 255, 0.52);
+      color: var(--brand-green);
+    }
+
     .msg-bubble.user {
       align-self: flex-end;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, rgba(31, 98, 48, 0.88), rgba(45, 118, 63, 0.88));
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-bottom-right-radius: 6px;
-      color: #ffffff;
-      box-shadow: 0 10px 22px rgba(21, 128, 61, 0.22);
+      color: #F5F3EA;
+      box-shadow: 0 10px 24px rgba(31, 98, 48, 0.22);
       white-space: pre-wrap;
     }
 
@@ -659,25 +681,25 @@
       margin-top: 10px;
       padding: 9px 15px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: linear-gradient(135deg, #15803d, #0f766e);
-      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, #1F6230, #2D7A41);
+      color: #F5F3EA;
       font-size: 12px;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 8px 18px rgba(21, 128, 61, 0.24);
+      box-shadow: 0 8px 18px rgba(31, 98, 48, 0.24);
     }
 
-    /* Frosted Glass Composer Dock */
+    /* 20% Crystal Glass Composer Dock */
     .composer-dock {
       margin: 0 14px 12px;
       padding: 10px 14px 12px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(235, 249, 240, 0.76));
-      backdrop-filter: blur(22px) saturate(155%);
-      -webkit-backdrop-filter: blur(22px) saturate(155%);
-      border: 1px solid var(--glass-border);
-      border-top: 1px solid var(--glass-highlight);
+      border-radius: 22px;
+      background: var(--glass-20);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid var(--glass-rim-side);
+      border-top: 1.5px solid var(--glass-rim-top);
       box-shadow: var(--glass-shadow);
       flex-shrink: 0;
     }
@@ -692,9 +714,9 @@
     .glass-chip {
       padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(20, 83, 45, 0.14);
-      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: var(--charcoal-green);
       font-size: 11.5px;
       font-weight: 600;
       white-space: nowrap;
@@ -703,9 +725,9 @@
     }
 
     .glass-chip:hover {
-      border-color: var(--botanical-emerald);
-      background: rgba(220, 252, 231, 0.9);
-      color: var(--botanical-forest);
+      border-color: var(--brand-green);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--brand-green);
     }
 
     .input-bar {
@@ -714,14 +736,15 @@
       gap: 8px;
       padding: 6px 6px 6px 15px;
       border-radius: 15px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(21, 128, 61, 0.24);
-      box-shadow: inset 0 1px 3px rgba(20, 83, 45, 0.06);
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 1px 3px rgba(31, 98, 48, 0.08);
     }
 
     .input-bar:focus-within {
-      border-color: var(--botanical-teal);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      background: rgba(255, 255, 255, 0.42);
+      border-color: var(--brand-green);
+      box-shadow: 0 0 0 3px rgba(31, 98, 48, 0.14);
     }
 
     .msg-input {
@@ -731,6 +754,7 @@
       background: transparent;
       color: var(--text-primary);
       font-size: 14px;
+      font-weight: 500;
       outline: none;
       padding: 6px 0;
     }
@@ -742,15 +766,15 @@
     .send-btn {
       padding: 10px 18px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      background: linear-gradient(135deg, #16a34a, #0d9488);
-      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, #1F6230, #2D7A41);
+      color: #F5F3EA;
       font-family: "Sora", sans-serif;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.4px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.24);
+      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.24);
       transition: transform 0.16s ease, opacity 0.16s ease;
     }
 
@@ -774,15 +798,18 @@
     }
 
     @media (max-width: 600px) {
-      .quick-pills-grid { grid-template-columns: 1fr; }
+      .hero-hub { gap: 10px; }
+      .hero-sub { font-size: 13px; line-height: 1.5; }
+      .quick-pills-grid { gap: 7px; }
+      .simple-glass-pill { padding: 8px 9px; font-size: 11px; border-radius: 12px; }
       .msg-bubble { max-width: 92%; }
     }
   </style>
 </head>
 <body>
-  <!-- Fresh Botanic Daylight Mesh + Interactive 3D Botanical Objects -->
-  <div class="botanical-mesh" aria-hidden="true"></div>
-  <canvas id="botanical-3d-canvas" aria-hidden="true"></canvas>
+  <!-- Organic Backdrop + Interactive 3D Simple Fit Three-Tile Mark & Botanical Solids -->
+  <div class="botanical-backdrop" aria-hidden="true"></div>
+  <canvas id="sf-3d-canvas" aria-hidden="true"></canvas>
 
   <!-- Custom Glassmorphism Rename Modal -->
   <div id="rename-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rename-modal-title">
@@ -805,7 +832,14 @@
       <div class="sidebar-top">
         <div class="sidebar-brand-row">
           <div class="sidebar-brand">
-            <span class="sf-mini-logo">SF</span>
+            <span class="sf-logo-badge" aria-hidden="true">
+              <!-- Official Simple Fit 3-Diamond Mark SVG -->
+              <svg width="20" height="20" viewBox="0 0 64 64" fill="#1F6230">
+                <rect x="26" y="7" width="17" height="17" rx="2.5" transform="rotate(45 26 7)"/>
+                <rect x="40" y="21" width="17" height="17" rx="2.5" transform="rotate(45 40 21)"/>
+                <rect x="26" y="35" width="17" height="17" rx="2.5" transform="rotate(45 26 35)"/>
+              </svg>
+            </span>
             <span>SIMPLE FIT</span>
           </div>
           <button id="close-drawer-btn" class="glass-icon-btn" type="button" title="Tutup Menu">✕</button>
@@ -830,11 +864,17 @@
     </aside>
 
     <div class="main-stage">
-      <!-- Clean Topbar -->
+      <!-- 20% Crystal Glass Topbar with Official Simple Fit 3-Diamond Mark -->
       <header class="topbar">
         <div class="topbar-left">
           <button id="menu-btn" class="glass-icon-btn" type="button" title="Buka Riwayat Percakapan" aria-label="Buka Riwayat Percakapan">☰</button>
-          <div class="brand-emblem">SF</div>
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="#1F6230">
+              <rect x="26" y="7" width="17" height="17" rx="2.5" transform="rotate(45 26 7)"/>
+              <rect x="40" y="21" width="17" height="17" rx="2.5" transform="rotate(45 40 21)"/>
+              <rect x="26" y="35" width="17" height="17" rx="2.5" transform="rotate(45 26 35)"/>
+            </svg>
+          </div>
           <div>
             <div class="brand-title">SIMPLE FIT</div>
             <div class="brand-sub">Nutrition &amp; Community</div>
@@ -843,17 +883,17 @@
       </header>
 
       <main id="viewport" class="viewport">
-        <!-- Fresh Botanic Daylight Welcome Hub -->
+        <!-- Welcome Hub -->
         <section id="hero-hub" class="hero-hub">
           <h1 class="hero-title">Halo, <span>Selamat Datang! 🌿</span></h1>
           <p class="hero-sub">
             Partner santai kamu buat ngobrolin pola makan enak tapi tetap sehat, target berat badan ideal, dan komunitas olahraga seru bareng Simple Fit! 🌱
           </p>
 
-          <!-- 4 Simple, Clean Action Pills -->
+          <!-- 4 Compact 20% Glass Pills in 2x2 Grid -->
           <div class="quick-pills-grid">
             <button type="button" class="simple-glass-pill" data-prompt="Halo! Ceritain dong tentang komunitas Simple Fit dan gimana serunya ikut olahraga bareng Evan!">
-              🏃‍♂️ Gabung Komunitas Simple Fit
+              🏃‍♂️ Komunitas Simple Fit
             </button>
 
             <button type="button" class="simple-glass-pill" data-prompt="Gimana sih cara kerja program Weight Management di Simple Fit buat turunin atau naikin berat badan tanpa tersiksa?">
@@ -895,7 +935,7 @@
       const WHATSAPP_NUMBER = "6285328515304";
       const WHATSAPP_DISPLAY = "0853-2851-5304";
       const NUTRITION_CHECK_INTERVAL = 3;
-      const STORAGE_KEY = "simplefit_botanic_glass_v1";
+      const STORAGE_KEY = "simplefit_crystal_glass20_v1";
 
       const drawerEl = document.getElementById("glass-sidebar");
       const backdropEl = document.getElementById("drawer-backdrop");
@@ -923,81 +963,135 @@
       let editingChatId = null;
 
       /* ============================================================
-         1. FULLSCREEN INTERACTIVE 3D BOTANIC & ORGANIC OBJECTS
-            - Floating 3D crystalline botanical leaves, orbital rings,
-              and soft dewdrop particles in fresh daylight space
-            - Interactive with mouse movement, scrolling, and clicks
+         1. VOLUMETRIC 3D SIMPLE FIT 3-DIAMOND MARK + BOTANICAL PEBBLES
+            - Solid shaded 3D extruded diamond tiles (Brand Green #1F6230,
+              Sage #A8B99F, Muted Lime #C5D96A) visible right through the
+              20% crystal-clear glassmorphism panels!
          ============================================================ */
-      const botCanvas = document.getElementById("botanical-3d-canvas");
-      const ctx = botCanvas.getContext("2d");
+      const sfCanvas = document.getElementById("sf-3d-canvas");
+      const ctx = sfCanvas.getContext("2d");
 
       let width = 0;
       let height = 0;
-      let dewdrops3D = [];
-      let objects3D = [];
+      let floating3D = [];
+      let botanicalOrbs = [];
       let mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
       let scrollBoost = 0;
 
-      // Organic 3D Leaf / Diamond & Seed Prism geometries
-      const SHAPES = {
-        leafPrism: {
-          verts: [[0, 1.35, 0], [0.85, 0.1, 0.25], [0, -1.25, 0], [-0.85, 0.1, -0.25], [0, 0.15, 0.55], [0, 0.15, -0.55]],
-          edges: [[0,1],[1,2],[2,3],[3,0],[0,4],[4,2],[0,5],[5,2],[1,4],[4,3],[3,5],[5,1]]
-        },
-        seedCrystal: {
-          verts: [[0, 1.1, 0], [0.75, 0, 0.75], [0.75, 0, -0.75], [-0.75, 0, -0.75], [-0.75, 0, 0.75], [0, -1.1, 0]],
-          edges: [[0,1],[0,2],[0,3],[0,4],[1,2],[2,3],[3,4],[4,1],[5,1],[5,2],[5,3],[5,4]]
-        }
-      };
+      // Build 3 extruded 3D diamond blocks matching Simple Fit's official chevron mark
+      function createExtrudedTileVertices(cx, cy, halfSize, depth) {
+        // Diamond corners in XY plane (rotated 45 deg square)
+        const pts2D = [
+          [cx, cy - halfSize], // top
+          [cx + halfSize, cy], // right
+          [cx, cy + halfSize], // bottom
+          [cx - halfSize, cy]  // left
+        ];
+        const front = pts2D.map(p => [p[0], p[1], depth / 2]);
+        const back = pts2D.map(p => [p[0], p[1], -depth / 2]);
+        return { front, back };
+      }
 
-      function buildBotanical3D() {
-        width = botCanvas.width = window.innerWidth;
-        height = botCanvas.height = window.innerHeight;
+      // Simple Fit Mark has 3 diamond tiles: top-left, middle-right, bottom-left
+      const SF_MARK_OFFSETS = [
+        { dx: -0.58, dy: -0.58 },
+        { dx:  0.58, dy:  0.00 },
+        { dx: -0.58, dy:  0.58 }
+      ];
 
-        // Soft floating botanical spores & dewdrops
-        dewdrops3D = [];
-        for (let i = 0; i < 65; i++) {
-          dewdrops3D.push({
-            x: (Math.random() - 0.5) * 1700,
-            y: (Math.random() - 0.5) * 1700,
-            z: Math.random() * 1150 + 180,
-            color: i % 3 === 0 ? "22, 163, 74" : (i % 3 === 1 ? "13, 148, 136" : "217, 119, 6")
+      function buildScene3D() {
+        width = sfCanvas.width = window.innerWidth;
+        height = sfCanvas.height = window.innerHeight;
+
+        // Soft shaded botanical spheres / dewdrops for depth
+        botanicalOrbs = [];
+        const orbPalettes = [
+          { light: "#E7F2D0", mid: "#C5D96A", dark: "#7B9634" },
+          { light: "#DCE6D8", mid: "#A8B99F", dark: "#5D7354" },
+          { light: "#D3E7D8", mid: "#4D8B5D", dark: "#1F6230" }
+        ];
+
+        for (let i = 0; i < 16; i++) {
+          botanicalOrbs.push({
+            x: (Math.random() - 0.5) * 1400,
+            y: (Math.random() - 0.5) * 1100,
+            z: 280 + Math.random() * 820,
+            r: 14 + Math.random() * 24,
+            bobSpeed: 0.0008 + Math.random() * 0.0008,
+            bobPhase: Math.random() * Math.PI * 2,
+            pal: orbPalettes[i % orbPalettes.length]
           });
         }
 
-        // Interactive 3D botanical objects floating softly in daylight
-        const shapeKeys = ["leafPrism", "orbit", "seedCrystal", "orbit", "leafPrism", "seedCrystal"];
-        const palettes = [
-          { stroke: "21, 128, 61", fill: "187, 247, 208" },
-          { stroke: "15, 118, 110", fill: "204, 251, 241" },
-          { stroke: "101, 163, 13", fill: "236, 252, 203" },
-          { stroke: "217, 119, 6", fill: "254, 243, 199" },
-          { stroke: "22, 163, 74", fill: "187, 247, 208" },
-          { stroke: "13, 148, 136", fill: "204, 251, 241" }
+        // Solid 3D Simple Fit 3-Tile Sculptures positioned strategically behind glass panels
+        floating3D = [
+          {
+            // Prominent upper-right 3D Simple Fit Sculpture
+            x: width < 640 ? 115 : 270,
+            y: width < 640 ? -155 : -125,
+            z: 440,
+            tileRadius: width < 640 ? 34 : 46,
+            depth: 22,
+            rx: 0.28,
+            ry: -0.42,
+            rz: 0.06,
+            vx: 0.002,
+            vy: 0.0045,
+            vz: 0.001,
+            floatOffset: 0.3,
+            colors: {
+              front: "#267339",
+              sideDark: "#164622",
+              sideLight: "#49965C",
+              specular: "rgba(255, 255, 255, 0.45)"
+            }
+          },
+          {
+            // Lower-left 3D Simple Fit Sculpture (shines right through bottom glass dock!)
+            x: width < 640 ? -105 : -260,
+            y: width < 640 ? 185 : 155,
+            z: 460,
+            tileRadius: width < 640 ? 32 : 44,
+            depth: 20,
+            rx: -0.24,
+            ry: 0.48,
+            rz: -0.05,
+            vx: -0.002,
+            vy: -0.004,
+            vz: 0.001,
+            floatOffset: 2.2,
+            colors: {
+              front: "#7C9B6E",
+              sideDark: "#4B6441",
+              sideLight: "#B6C9AE",
+              specular: "rgba(255, 255, 255, 0.52)"
+            }
+          },
+          {
+            // Mid-right Muted Lime 3D Simple Fit Sculpture behind the 2x2 glass buttons
+            x: width < 640 ? 95 : 210,
+            y: width < 640 ? 65 : 75,
+            z: 540,
+            tileRadius: width < 640 ? 28 : 38,
+            depth: 18,
+            rx: 0.2,
+            ry: -0.35,
+            rz: 0.04,
+            vx: 0.0015,
+            vy: 0.0035,
+            vz: -0.001,
+            floatOffset: 4.1,
+            colors: {
+              front: "#B5CC54",
+              sideDark: "#7E9429",
+              sideLight: "#DCEB96",
+              specular: "rgba(255, 255, 255, 0.55)"
+            }
+          }
         ];
-
-        objects3D = shapeKeys.map(function (type, idx) {
-          const angle = (idx / shapeKeys.length) * Math.PI * 2;
-          const dist = 350 + (idx % 3) * 145;
-          return {
-            type: type,
-            x: Math.cos(angle) * dist,
-            y: Math.sin(angle) * (dist * 0.62),
-            z: 400 + idx * 110,
-            size: 52 + (idx % 3) * 18,
-            rx: Math.random() * Math.PI,
-            ry: Math.random() * Math.PI,
-            rz: Math.random() * Math.PI,
-            vx: (Math.random() - 0.5) * 0.006,
-            vy: (Math.random() - 0.5) * 0.006,
-            vz: (Math.random() - 0.5) * 0.005,
-            floatOffset: idx * 1.5,
-            palette: palettes[idx]
-          };
-        });
       }
 
-      window.addEventListener("resize", buildBotanical3D);
+      window.addEventListener("resize", buildScene3D);
 
       window.addEventListener("mousemove", function (e) {
         mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -1005,24 +1099,24 @@
       });
 
       window.addEventListener("wheel", function (e) {
-        scrollBoost += Math.sign(e.deltaY) * 0.035;
+        scrollBoost += Math.sign(e.deltaY) * 0.03;
       }, { passive: true });
 
       viewportEl.addEventListener("scroll", function () {
-        scrollBoost = 0.03;
+        scrollBoost = 0.025;
       }, { passive: true });
 
       window.addEventListener("click", function () {
-        for (let i = 0; i < objects3D.length; i++) {
-          objects3D[i].vx += (Math.random() - 0.5) * 0.04;
-          objects3D[i].vy += (Math.random() - 0.5) * 0.04;
+        for (let i = 0; i < floating3D.length; i++) {
+          floating3D[i].vy += (Math.random() - 0.5) * 0.035;
+          floating3D[i].rx += (Math.random() - 0.5) * 0.14;
         }
       });
 
-      buildBotanical3D();
+      buildScene3D();
 
-      function rotate3DPoint(p, rx, ry, rz) {
-        let x = p[0], y = p[1], z = p[2];
+      function rotate3D(pt, rx, ry, rz) {
+        let x = pt[0], y = pt[1], z = pt[2];
         let cos = Math.cos(rx), sin = Math.sin(rx);
         let y1 = y * cos - z * sin;
         let z1 = y * sin + z * cos;
@@ -1039,7 +1133,25 @@
         return [x3, y3, z];
       }
 
-      function renderBotanical3D(time) {
+      function drawPolygon(pts, fillStyle, strokeStyle) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineTo(pts[i].x, pts[i].y);
+        }
+        ctx.closePath();
+        if (fillStyle) {
+          ctx.fillStyle = fillStyle;
+          ctx.fill();
+        }
+        if (strokeStyle) {
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      function renderScene3D(time) {
         ctx.clearRect(0, 0, width, height);
 
         mouse.x += (mouse.targetX - mouse.x) * 0.055;
@@ -1048,108 +1160,140 @@
 
         const cx = width / 2;
         const cy = height / 2;
-        const fov = 470;
+        const fov = 480;
 
-        // 1. Soft Daylight Dewdrops / Spores
-        for (let i = 0; i < dewdrops3D.length; i++) {
-          const st = dewdrops3D[i];
-          st.z -= (0.85 + Math.abs(scrollBoost) * 14);
-          if (st.z <= 25) {
-            st.z = 1150;
-            st.x = (Math.random() - 0.5) * 1700;
-            st.y = (Math.random() - 0.5) * 1700;
-          }
-          const scale = fov / st.z;
-          const sx = cx + (st.x - mouse.x * 190) * scale;
-          const sy = cy + (st.y - mouse.y * 190) * scale;
-          const r = Math.max(1.2, 3.1 * scale);
-          const alpha = Math.min(0.45, (1 - st.z / 1150) * 0.52);
+        // 1. Render 3D Shaded Botanical Spheres / Dewdrops
+        for (let i = 0; i < botanicalOrbs.length; i++) {
+          const orb = botanicalOrbs[i];
+          const bobY = Math.sin(time * orb.bobSpeed + orb.bobPhase) * 18;
+          const scale = fov / orb.z;
+          const sx = cx + (orb.x - mouse.x * 160) * scale;
+          const sy = cy + (orb.y + bobY - mouse.y * 160) * scale;
+          const sr = Math.max(4, orb.r * scale);
 
-          if (sx >= -20 && sx <= width + 20 && sy >= -20 && sy <= height + 20) {
+          if (sx > -60 && sx < width + 60 && sy > -60 && sy < height + 60) {
+            const grad = ctx.createRadialGradient(
+              sx - sr * 0.32, sy - sr * 0.32, sr * 0.1,
+              sx, sy, sr
+            );
+            grad.addColorStop(0, orb.pal.light);
+            grad.addColorStop(0.55, orb.pal.mid);
+            grad.addColorStop(1, orb.pal.dark);
+
+            ctx.save();
+            ctx.globalAlpha = 0.72;
             ctx.beginPath();
-            ctx.arc(sx, sy, r, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(" + st.color + ", " + alpha.toFixed(2) + ")";
+            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
             ctx.fill();
+            ctx.restore();
           }
         }
 
-        // 2. Translucent 3D Botanical Glass Objects
-        for (let i = 0; i < objects3D.length; i++) {
-          const obj = objects3D[i];
-          obj.rx += obj.vx + scrollBoost * 0.28;
-          obj.ry += obj.vy + mouse.x * 0.006;
-          obj.rz += obj.vz + mouse.y * 0.006;
+        // 2. Render Solid Volumetric 3D Simple Fit 3-Diamond Sculptures
+        for (let i = 0; i < floating3D.length; i++) {
+          const obj = floating3D[i];
+          obj.rx += obj.vx;
+          obj.ry += obj.vy + scrollBoost * 0.25;
+          obj.rz += obj.vz;
 
-          obj.vx += ((i % 2 === 0 ? 0.003 : -0.003) - obj.vx) * 0.03;
-          obj.vy += ((i % 3 === 0 ? 0.004 : -0.004) - obj.vy) * 0.03;
+          // Gentle cruise speed recovery
+          obj.vy += ((i % 2 === 0 ? 0.004 : -0.004) - obj.vy) * 0.03;
 
-          const bobY = Math.sin(time * 0.0011 + obj.floatOffset) * 20;
+          const bobY = Math.sin(time * 0.0012 + obj.floatOffset) * 18;
           const scale = fov / obj.z;
-          const ox = cx + (obj.x - mouse.x * 240) * scale;
-          const oy = cy + (obj.y + bobY - mouse.y * 240) * scale;
-          const projectedRadius = obj.size * scale;
-          const alpha = Math.max(0.18, Math.min(0.46, (1 - obj.z / 1250) * 0.55));
+          const ox = cx + (obj.x - mouse.x * 210) * scale;
+          const oy = cy + (obj.y + bobY - mouse.y * 210) * scale;
 
-          ctx.strokeStyle = "rgba(" + obj.palette.stroke + ", " + alpha.toFixed(2) + ")";
-          ctx.fillStyle = "rgba(" + obj.palette.fill + ", " + (alpha * 0.35).toFixed(2) + ")";
-          ctx.lineWidth = Math.max(1.2, 2 * scale);
+          // Collect all faces across the 3 diamond tiles so we can painter-sort by Z depth!
+          const faces = [];
 
-          if (obj.type === "orbit") {
-            ctx.beginPath();
-            for (let a = 0; a <= Math.PI * 2 + 0.15; a += 0.18) {
-              const pt = rotate3DPoint([Math.cos(a), Math.sin(a), 0], obj.rx, obj.ry, obj.rz);
-              const px = ox + pt[0] * projectedRadius * 1.22;
-              const py = oy + pt[1] * projectedRadius * 1.22;
-              if (a === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
+          for (let t = 0; t < SF_MARK_OFFSETS.length; t++) {
+            const tileCenterX = SF_MARK_OFFSETS[t].dx * (obj.tileRadius * 1.92);
+            const tileCenterY = SF_MARK_OFFSETS[t].dy * (obj.tileRadius * 1.92);
+            const geom = createExtrudedTileVertices(tileCenterX, tileCenterY, obj.tileRadius * 0.88, obj.depth);
 
-            ctx.beginPath();
-            for (let a = 0; a <= Math.PI * 2 + 0.15; a += 0.22) {
-              const pt = rotate3DPoint([Math.cos(a), 0, Math.sin(a)], -obj.rx, obj.ry * 1.25, obj.rz);
-              const px = ox + pt[0] * projectedRadius * 0.76;
-              const py = oy + pt[1] * projectedRadius * 0.76;
-              if (a === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
-            }
-            ctx.stroke();
-          } else {
-            const geom = SHAPES[obj.type];
-            const pts2D = geom.verts.map(function (v) {
-              const rot = rotate3DPoint(v, obj.rx, obj.ry, obj.rz);
-              return {
-                x: ox + rot[0] * projectedRadius,
-                y: oy + rot[1] * projectedRadius
-              };
+            const rotFront = geom.front.map(v => rotate3D(v, obj.rx, obj.ry, obj.rz));
+            const rotBack = geom.back.map(v => rotate3D(v, obj.rx, obj.ry, obj.rz));
+
+            const projFront = rotFront.map(v => ({
+              x: ox + v[0] * scale,
+              y: oy + v[1] * scale,
+              z: v[2]
+            }));
+
+            const projBack = rotBack.map(v => ({
+              x: ox + v[0] * scale,
+              y: oy + v[1] * scale,
+              z: v[2]
+            }));
+
+            // Front face
+            const frontZ = projFront.reduce((acc, p) => acc + p.z, 0) / 4;
+            faces.push({
+              pts: projFront,
+              z: frontZ,
+              fill: obj.colors.front,
+              stroke: obj.colors.specular,
+              isCap: true
             });
 
-            ctx.beginPath();
-            for (let e = 0; e < geom.edges.length; e++) {
-              const p1 = pts2D[geom.edges[e][0]];
-              const p2 = pts2D[geom.edges[e][1]];
-              ctx.moveTo(p1.x, p1.y);
-              ctx.lineTo(p2.x, p2.y);
-            }
-            ctx.stroke();
+            // Back face
+            const backZ = projBack.reduce((acc, p) => acc + p.z, 0) / 4;
+            faces.push({
+              pts: projBack,
+              z: backZ,
+              fill: obj.colors.sideDark,
+              stroke: null,
+              isCap: false
+            });
 
-            ctx.fillStyle = "rgba(" + obj.palette.stroke + ", " + (alpha * 1.15).toFixed(2) + ")";
-            for (let v = 0; v < pts2D.length; v++) {
-              ctx.beginPath();
-              ctx.arc(pts2D[v].x, pts2D[v].y, Math.max(1.5, 2.5 * scale), 0, Math.PI * 2);
-              ctx.fill();
+            // 4 Extruded bevel side walls
+            for (let s = 0; s < 4; s++) {
+              const next = (s + 1) % 4;
+              const quad = [projFront[s], projFront[next], projBack[next], projBack[s]];
+              const avgZ = (quad[0].z + quad[1].z + quad[2].z + quad[3].z) / 4;
+              const sideColor = (s === 0 || s === 3) ? obj.colors.sideLight : obj.colors.sideDark;
+              faces.push({
+                pts: quad,
+                z: avgZ,
+                fill: sideColor,
+                stroke: "rgba(255,255,255,0.22)",
+                isCap: false
+              });
             }
           }
+
+          // Painter's algorithm: draw furthest faces first, closest faces last
+          faces.sort((a, b) => a.z - b.z);
+
+          ctx.save();
+          ctx.globalAlpha = 0.88;
+          for (let f = 0; f < faces.length; f++) {
+            const face = faces[f];
+            drawPolygon(face.pts, face.fill, face.stroke);
+
+            // Subtle glossy sheen on front-facing caps
+            if (face.isCap && face.z > 0) {
+              const grad = ctx.createLinearGradient(
+                face.pts[3].x, face.pts[0].y,
+                face.pts[1].x, face.pts[2].y
+              );
+              grad.addColorStop(0, "rgba(255, 255, 255, 0.34)");
+              grad.addColorStop(0.55, "rgba(255, 255, 255, 0.04)");
+              grad.addColorStop(1, "rgba(0, 0, 0, 0.12)");
+              drawPolygon(face.pts, grad, null);
+            }
+          }
+          ctx.restore();
         }
 
-        requestAnimationFrame(renderBotanical3D);
+        requestAnimationFrame(renderScene3D);
       }
-      requestAnimationFrame(renderBotanical3D);
+      requestAnimationFrame(renderScene3D);
 
       /* ============================================================
-         2. 3D TILT EFFECT ON BOTANIC GLASS PILLS
+         2. 3D TILT EFFECT ON 20% CRYSTAL GLASS PILLS
          ============================================================ */
       document.querySelectorAll(".simple-glass-pill").forEach(function (card) {
         card.addEventListener("mousemove", function (e) {
@@ -1352,7 +1496,7 @@
       }
 
       /* ============================================================
-         4. CHAT RENDERING & FUN & CHILL AI PERSONA PROMPT
+         4. CHAT RENDERING, QUICK COPY & FUN AI PERSONA PROMPT
          ============================================================ */
       function formatBotParagraphs(text) {
         const clean = String(text || "").trim();
@@ -1377,7 +1521,7 @@
         }).join("");
       }
 
-      function appendBubble(msg) {
+      function appendBubble(msg, isTemporary) {
         const el = document.createElement("div");
         el.className = "msg-bubble " + msg.sender;
 
@@ -1397,6 +1541,27 @@
           el.appendChild(waLink);
         }
 
+        if (msg.sender === "bot" && !isTemporary) {
+          const footer = document.createElement("div");
+          footer.className = "bot-msg-footer";
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "copy-msg-btn";
+          copyBtn.textContent = "Salin";
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(msg.text).then(function () {
+                copyBtn.textContent = "Tersalin ✓";
+                setTimeout(function () { copyBtn.textContent = "Salin"; }, 1600);
+              });
+            }
+          });
+
+          footer.appendChild(copyBtn);
+          el.appendChild(footer);
+        }
+
         chatStreamEl.appendChild(el);
         viewportEl.scrollTop = viewportEl.scrollHeight;
         return el;
@@ -1413,7 +1578,7 @@
           chatStreamEl.classList.remove("hidden");
           chatStreamEl.innerHTML = "";
           active.messages.forEach(function (m) {
-            appendBubble(m);
+            appendBubble(m, false);
           });
         }
       }
@@ -1467,7 +1632,7 @@
           sender: "bot",
           text: "Bentar ya, lagi racik jawaban paling pas buat kamu... 🌿",
           showWa: false
-        });
+        }, true);
 
         const remindNutrition = active.userTurns > 0 && (active.userTurns % NUTRITION_CHECK_INTERVAL === 0);
 
@@ -1507,7 +1672,7 @@
           const botMsg = { sender: "bot", text: cleanReply, showWa: showWa };
           active.messages.push(botMsg);
           saveState();
-          appendBubble(botMsg);
+          appendBubble(botMsg, false);
         } catch (err) {
           loadingEl.innerHTML = "<p>Waduh, koneksinya lagi putus nyambung nih 😅 Cek internet kamu dulu ya, terus coba kirim lagi!</p>";
         } finally {
