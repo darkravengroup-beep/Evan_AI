@@ -74,6 +74,7 @@
       position: fixed;
       inset: 0;
       z-index: 0;
+      pointer-events: none;
       overflow: hidden;
       background:
         radial-gradient(circle at 18% 20%, rgba(244, 63, 94, 0.24) 0%, transparent 46%),
@@ -419,17 +420,17 @@
     /* Main Workspace — Sidebar is CLOSED by default on all viewports until toggled */
     .workspace {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       max-width: 980px;
-      height: 88vh;
-      height: 88dvh;
-      max-height: 820px;
+      height: 90vh;
+      height: 90dvh;
+      max-height: 840px;
       display: flex;
       justify-content: center;
       gap: 0;
       padding: 0 16px;
-      transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .workspace.sidebar-open {
@@ -437,7 +438,6 @@
       gap: 16px;
     }
 
-    /* Dimmed Backdrop when Drawer is Open */
     .sidebar-backdrop {
       display: none;
     }
@@ -449,7 +449,7 @@
       border-width: 0;
       pointer-events: none;
       flex-shrink: 0;
-      background: linear-gradient(155deg, rgba(64, 51, 112, 0.62) 0%, rgba(36, 28, 68, 0.72) 100%);
+      background: linear-gradient(155deg, rgba(64, 51, 112, 0.72) 0%, rgba(36, 28, 68, 0.82) 100%);
       backdrop-filter: blur(22px) saturate(140%);
       -webkit-backdrop-filter: blur(22px) saturate(140%);
       border-radius: 24px;
@@ -457,7 +457,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .workspace.sidebar-open .sidebar {
@@ -704,9 +704,9 @@
       flex: 1;
       min-width: 0;
       width: 100%;
-      background: linear-gradient(155deg, rgba(66, 53, 116, 0.54) 0%, rgba(37, 29, 70, 0.62) 100%);
-      backdrop-filter: blur(24px) saturate(142%);
-      -webkit-backdrop-filter: blur(24px) saturate(142%);
+      background: linear-gradient(155deg, rgba(66, 53, 116, 0.62) 0%, rgba(37, 29, 70, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
       border-top: 1px solid rgba(255, 255, 255, 0.28);
       border-left: 1px solid rgba(34, 211, 238, 0.36);
       border-right: 1px solid rgba(244, 63, 94, 0.32);
@@ -719,10 +719,10 @@
       flex-direction: column;
       overflow: hidden;
       position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out;
+      z-index: 2;
     }
 
+    /* Non-blocking glass sheen */
     .chat-shell::after {
       content: "";
       position: absolute;
@@ -730,7 +730,7 @@
       left: -60%;
       width: 36%;
       height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
       transform: rotate(24deg);
       animation: glassSweep 11s ease-in-out infinite;
       pointer-events: none;
@@ -744,18 +744,19 @@
 
     .header, .content-stage, .input-dock {
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     /* Header */
     .header {
-      padding: 13px 18px;
+      padding: 12px 18px;
       background: rgba(255, 255, 255, 0.06);
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .header-left {
@@ -766,13 +767,13 @@
     }
 
     .toggle-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 11px;
-      border: 1px solid rgba(34, 211, 238, 0.36);
-      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -827,8 +828,8 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.38);
       flex-shrink: 0;
     }
 
@@ -843,15 +844,15 @@
       padding-right: 4px;
     }
 
-    /* Centerpiece Welcome Screen */
+    /* Clean, Uncluttered Welcome Screen */
     .welcome-hero {
-      padding: 16px 22px 18px;
+      padding: 18px 22px 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      animation: fadeSlideUp 0.45s ease-out;
+      animation: fadeSlideUp 0.4s ease-out;
       min-height: 100%;
     }
 
@@ -860,16 +861,16 @@
     }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Interactive 3D Cyber Emblem */
+    /* Unobstructed SF Core Emblem (no overlapping/cluttered rings) */
     .glam-emblem {
       position: relative;
-      width: 64px;
-      height: 64px;
-      margin-bottom: 10px;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -881,52 +882,38 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 1.5px solid transparent;
-      border-top-color: var(--cyan);
-      border-bottom-color: var(--magenta);
-      animation: spinSlow 8s linear infinite;
-    }
-
-    .emblem-ring-inner {
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(251, 191, 36, 0.7);
-      animation: spinReverse 6s linear infinite;
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.25);
     }
 
     .emblem-core {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      transform: rotate(45deg);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(244, 63, 94, 0.28));
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(244, 63, 94, 0.3));
       border: 1px solid rgba(255, 255, 255, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .glam-emblem:hover .emblem-core {
-      transform: rotate(135deg) scale(1.08);
+      transform: scale(1.07);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
     }
 
     .emblem-core span {
-      transform: rotate(-45deg);
       font-family: "Orbitron", sans-serif;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 800;
+      letter-spacing: 0.8px;
       color: #ffffff;
-    }
-
-    .glam-emblem:hover .emblem-core span {
-      transform: rotate(-135deg);
     }
 
     .hero-heading {
       font-family: "Orbitron", "Cinzel", sans-serif;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       line-height: 1.18;
       margin: 0 0 8px;
@@ -960,7 +947,7 @@
     }
 
     .hero-sub {
-      max-width: 470px;
+      max-width: 450px;
       font-size: 13px;
       line-height: 1.5;
       color: rgba(248, 250, 252, 0.88);
@@ -972,16 +959,15 @@
       font-weight: 700;
     }
 
-    /* Interactive Futuristic Nutrition Goal Selector */
+    /* Interactive Futuristic Nutrition Goal Pills */
     .goal-selector-bar {
       width: 100%;
-      max-width: 630px;
+      max-width: 620px;
       margin-bottom: 14px;
-      padding: 11px 13px;
-      border-radius: 18px;
-      background: rgba(17, 13, 36, 0.48);
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(17, 13, 36, 0.45);
       border: 1px solid rgba(34, 211, 238, 0.28);
-      box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.08);
     }
 
     .goal-bar-top {
@@ -989,10 +975,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: var(--champagne);
     }
@@ -1012,32 +998,32 @@
     .goal-pill {
       padding: 8px 10px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
       color: #f8fafc;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .goal-pill:hover {
       border-color: var(--cyan);
-      background: rgba(34, 211, 238, 0.16);
+      background: rgba(34, 211, 238, 0.18);
       transform: translateY(-1px);
     }
 
     .goal-pill.active {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(244, 63, 94, 0.26));
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(244, 63, 94, 0.28));
       border-color: var(--cyan);
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.26);
       color: #ffffff;
     }
 
     /* Translucent Neon Glass Cards */
     .suggestion-grid {
       width: 100%;
-      max-width: 630px;
+      max-width: 620px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 11px;
@@ -1046,7 +1032,7 @@
     .suggest-card {
       position: relative;
       overflow: hidden;
-      padding: 14px 15px;
+      padding: 13px 15px;
       border-radius: 18px;
       text-align: left;
       cursor: pointer;
@@ -1059,27 +1045,11 @@
       border-right: 1px solid rgba(244, 63, 94, 0.28);
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 10px 26px rgba(10, 6, 24, 0.35);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-
-    .suggest-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-      transform: skewX(-22deg);
-      transition: left 0.55s ease;
-    }
-
-    .suggest-card:hover::before {
-      left: 160%;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .suggest-card:hover {
-      transform: translateY(-4px) scale(1.015);
+      transform: translateY(-3px);
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(34, 211, 238, 0.14));
       border-color: var(--cyan);
       box-shadow: 0 14px 30px rgba(10, 6, 24, 0.45);
@@ -1091,7 +1061,7 @@
       font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       color: var(--champagne);
     }
 
@@ -1102,12 +1072,12 @@
       font-size: 13.5px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .card-desc {
       font-size: 11.5px;
-      line-height: 1.42;
+      line-height: 1.4;
       color: rgba(248, 250, 252, 0.84);
     }
 
@@ -1469,7 +1439,6 @@
         <section id="welcome-hero" class="welcome-hero">
           <div class="glam-emblem" id="glam-emblem" title="Klik untuk aktivasi Cyber Pulse" aria-hidden="true">
             <div class="emblem-ring-outer"></div>
-            <div class="emblem-ring-inner"></div>
             <div class="emblem-core"><span>SF</span></div>
           </div>
 
@@ -1545,12 +1514,11 @@
     const WHATSAPP_NUMBER = "6285328515304";
     const WHATSAPP_DISPLAY = "0853-2851-5304";
     const NUTRITION_CHECK_INTERVAL = 3;
-    const STORAGE_KEY = "simplefit_nutrition_hub_sessions_v7";
+    const STORAGE_KEY = "simplefit_nutrition_hub_sessions_v8";
 
     const workspaceEl = document.getElementById("workspace");
     const sidebarBackdropEl = document.getElementById("sidebar-backdrop");
     const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
-    const chatShellEl = document.getElementById("chat-shell");
     const toggleBtn = document.getElementById("toggle-sidebar-btn");
     const newChatBtn = document.getElementById("new-chat-btn");
     const searchHistoryEl = document.getElementById("search-history");
@@ -1591,21 +1559,23 @@
 
     // Cyber Stardust Particles
     const particlesEl = document.getElementById("particles");
-    for (let i = 0; i < 22; i++) {
-      const p = document.createElement("span");
-      p.className = "particle";
-      p.style.left = `${Math.random() * 100}%`;
-      p.style.bottom = `${Math.random() * 20}%`;
-      p.style.animationDuration = `${6 + Math.random() * 8}s`;
-      p.style.animationDelay = `${Math.random() * 6}s`;
-      if (i % 3 === 1) {
-        p.style.background = "#f43f5e";
-        p.style.boxShadow = "0 0 8px rgba(244, 63, 94, 0.65)";
-      } else if (i % 3 === 2) {
-        p.style.background = "#fbbf24";
-        p.style.boxShadow = "0 0 8px rgba(251, 191, 36, 0.65)";
+    if (particlesEl) {
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("span");
+        p.className = "particle";
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.bottom = `${Math.random() * 20}%`;
+        p.style.animationDuration = `${6 + Math.random() * 8}s`;
+        p.style.animationDelay = `${Math.random() * 6}s`;
+        if (i % 3 === 1) {
+          p.style.background = "#f43f5e";
+          p.style.boxShadow = "0 0 8px rgba(244, 63, 94, 0.65)";
+        } else if (i % 3 === 2) {
+          p.style.background = "#fbbf24";
+          p.style.boxShadow = "0 0 8px rgba(251, 191, 36, 0.65)";
+        }
+        particlesEl.appendChild(p);
       }
-      particlesEl.appendChild(p);
     }
 
     // Rotating Topic Text
@@ -1623,7 +1593,7 @@
         setTimeout(() => {
           rotatingTopicEl.textContent = topics[topicIdx];
           rotatingTopicEl.style.opacity = "1";
-        }, 200);
+        }, 180);
       }
     }, 2600);
 
@@ -1654,22 +1624,17 @@
         cursorTrailEl.style.left = `${e.clientX}px`;
         cursorTrailEl.style.top = `${e.clientY}px`;
       }
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      if (chatShellEl && window.innerWidth > 900) {
-        chatShellEl.style.transform = `rotateY(${nx * 1.4}deg) rotateX(${-ny * 1.4}deg)`;
-      }
     });
 
     window.addEventListener("click", (e) => {
-      spawnSparkBurst(e.clientX, e.clientY, 6);
+      spawnSparkBurst(e.clientX, e.clientY, 5);
     });
 
     if (emblemEl) {
       emblemEl.addEventListener("click", (e) => {
         e.stopPropagation();
         const rect = emblemEl.getBoundingClientRect();
-        spawnSparkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+        spawnSparkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
       });
     }
 
@@ -1691,14 +1656,14 @@
     });
 
     function shouldShowWhatsAppCta(userText, botReply = "") {
-      const userAsksFunnel = /(harga|berapa\s*(rupiah|rb|ribu|jt|juta|biaya|harganya)?|biaya|tarif|ongkos|paket|price|pricing|cost|mahal|murah|cicilan|order|beli|daftar|join|gabung|konsultasi\s*evan|whatsapp|wa\s*evan|nomor\s*wa|kontak\s*evan|hubungi\s*evan|chat\s*evan)/i.test(userText);
-      const botPointsToWa = /(whatsapp|wa\s*evan|hubungi\s*evan|chat\s*langsung\s*ke\s*evan|0853)/i.test(botReply);
+      const userAsksFunnel = / (harga|berapa\s*(rupiah|rb|ribu|jt|juta|biaya|harganya)?|biaya|tarif|ongkos|paket|price|pricing|cost|mahal|murah|cicilan|order|beli|daftar|join|gabung|konsultasi\s*evan|whatsapp|wa\s*evan|nomor\s*wa|kontak\s*evan|hubungi\s*evan|chat\s*evan) /i.test(userText);
+      const botPointsToWa = / (whatsapp|wa\s*evan|hubungi\s*evan|chat\s*langsung\s*ke\s*evan|0853) /i.test(botReply);
       return userAsksFunnel || botPointsToWa;
     }
 
     function createBlankSession() {
       return {
-        id: crypto.randomUUID(),
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
         title: "Percakapan Baru",
         pinned: false,
         userTurns: 0,
@@ -1713,7 +1678,7 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
             parsed.sessions = parsed.sessions.map((s) => ({
-              id: s.id || crypto.randomUUID(),
+              id: s.id || `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
               title: s.title || "Percakapan Baru",
               pinned: Boolean(s.pinned),
               userTurns: Number(s.userTurns || 0),
@@ -1733,7 +1698,9 @@
     let state = loadSessions();
 
     function saveSessions() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function getActiveSession() {
@@ -1741,6 +1708,7 @@
     }
 
     function closeSessionMenu() {
+      if (!sessionMenuEl) return;
       sessionMenuEl.classList.remove("open");
       activeMenuSessionId = null;
       document.querySelectorAll(".more-btn.open").forEach((b) => b.classList.remove("open"));
@@ -1748,7 +1716,7 @@
 
     function openSessionMenu(sessionId, anchorEl) {
       const target = state.sessions.find((s) => s.id === sessionId);
-      if (!target) return;
+      if (!target || !sessionMenuEl) return;
 
       if (activeMenuSessionId === sessionId && sessionMenuEl.classList.contains("open")) {
         closeSessionMenu();
@@ -1758,7 +1726,9 @@
       closeSessionMenu();
       activeMenuSessionId = sessionId;
       anchorEl.classList.add("open");
-      menuPinBtn.textContent = target.pinned ? "📌 Lepas Sematan" : "📌 Sematkan";
+      if (menuPinBtn) {
+        menuPinBtn.textContent = target.pinned ? "📌 Lepas Sematan" : "📌 Sematkan";
+      }
 
       const rect = anchorEl.getBoundingClientRect();
       sessionMenuEl.style.top = `${Math.min(rect.bottom + 4, window.innerHeight - 130)}px`;
@@ -1807,7 +1777,8 @@
     }
 
     function renderHistoryList() {
-      const query = (searchHistoryEl.value || "").toLowerCase().trim();
+      if (!pinnedListEl || !historyListEl) return;
+      const query = (searchHistoryEl ? searchHistoryEl.value : "").toLowerCase().trim();
       const filtered = state.sessions.filter((sess) =>
         (sess.title || "").toLowerCase().includes(query)
       );
@@ -1815,8 +1786,8 @@
       const pinnedSessions = filtered.filter((s) => s.pinned);
       const recentSessions = filtered.filter((s) => !s.pinned);
 
-      pinnedCountEl.textContent = String(pinnedSessions.length);
-      recentCountEl.textContent = String(recentSessions.length);
+      if (pinnedCountEl) pinnedCountEl.textContent = String(pinnedSessions.length);
+      if (recentCountEl) recentCountEl.textContent = String(recentSessions.length);
 
       pinnedListEl.innerHTML = "";
       if (pinnedSessions.length === 0) {
@@ -1833,57 +1804,63 @@
       }
     }
 
-    menuPinBtn.addEventListener("click", () => {
-      if (!activeMenuSessionId) return;
-      const sess = state.sessions.find((s) => s.id === activeMenuSessionId);
-      if (sess) {
-        sess.pinned = !sess.pinned;
-        saveSessions();
-        renderHistoryList();
-      }
-      closeSessionMenu();
-    });
-
-    menuRenameBtn.addEventListener("click", () => {
-      if (!activeMenuSessionId) return;
-      const sess = state.sessions.find((s) => s.id === activeMenuSessionId);
-      if (sess) {
-        const nextTitle = window.prompt("Masukkan nama baru untuk chat ini:", sess.title || "Percakapan Baru");
-        if (nextTitle !== null && nextTitle.trim() !== "") {
-          sess.title = nextTitle.trim().slice(0, 60);
+    if (menuPinBtn) {
+      menuPinBtn.addEventListener("click", () => {
+        if (!activeMenuSessionId) return;
+        const sess = state.sessions.find((s) => s.id === activeMenuSessionId);
+        if (sess) {
+          sess.pinned = !sess.pinned;
           saveSessions();
           renderHistoryList();
         }
-      }
-      closeSessionMenu();
-    });
+        closeSessionMenu();
+      });
+    }
 
-    menuDeleteBtn.addEventListener("click", () => {
-      if (!activeMenuSessionId) return;
-      const idx = state.sessions.findIndex((s) => s.id === activeMenuSessionId);
-      if (idx !== -1) {
-        state.sessions.splice(idx, 1);
-        if (state.sessions.length === 0) {
-          const fresh = createBlankSession();
-          state.sessions.push(fresh);
-          state.activeId = fresh.id;
-        } else if (state.activeId === activeMenuSessionId) {
-          state.activeId = state.sessions[0].id;
+    if (menuRenameBtn) {
+      menuRenameBtn.addEventListener("click", () => {
+        if (!activeMenuSessionId) return;
+        const sess = state.sessions.find((s) => s.id === activeMenuSessionId);
+        if (sess) {
+          const nextTitle = window.prompt("Masukkan nama baru untuk chat ini:", sess.title || "Percakapan Baru");
+          if (nextTitle !== null && nextTitle.trim() !== "") {
+            sess.title = nextTitle.trim().slice(0, 60);
+            saveSessions();
+            renderHistoryList();
+          }
         }
-        saveSessions();
-        renderHistoryList();
-        renderStage();
-      }
-      closeSessionMenu();
-    });
+        closeSessionMenu();
+      });
+    }
+
+    if (menuDeleteBtn) {
+      menuDeleteBtn.addEventListener("click", () => {
+        if (!activeMenuSessionId) return;
+        const idx = state.sessions.findIndex((s) => s.id === activeMenuSessionId);
+        if (idx !== -1) {
+          state.sessions.splice(idx, 1);
+          if (state.sessions.length === 0) {
+            const fresh = createBlankSession();
+            state.sessions.push(fresh);
+            state.activeId = fresh.id;
+          } else if (state.activeId === activeMenuSessionId) {
+            state.activeId = state.sessions[0].id;
+          }
+          saveSessions();
+          renderHistoryList();
+          renderStage();
+        }
+        closeSessionMenu();
+      });
+    }
 
     document.addEventListener("click", (e) => {
-      if (!sessionMenuEl.contains(e.target) && !e.target.closest(".more-btn")) {
+      if (sessionMenuEl && !sessionMenuEl.contains(e.target) && !e.target.closest(".more-btn")) {
         closeSessionMenu();
       }
     });
 
-    /* Format bot text into clean, spaced paragraphs so replies never look like a cramped wall of text */
+    /* Format bot text into clean, spaced paragraphs */
     function formatParagraphsHtml(text) {
       const normalized = String(text || "").trim();
       if (!normalized) return "";
@@ -1891,7 +1868,6 @@
       let blocks = normalized.split(/
 {2,}/).map((b) => b.trim()).filter(Boolean);
 
-      // If the backend returned one long single-block paragraph (> 240 chars) with no line breaks, split cleanly every 2 sentences
       if (blocks.length === 1 && blocks[0].length > 240) {
         const sentences = blocks[0].match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [blocks[0]];
         if (sentences.length >= 3) {
@@ -1931,7 +1907,7 @@
 
       messagesEl.appendChild(div);
       const stage = document.getElementById("content-stage");
-      stage.scrollTop = stage.scrollHeight;
+      if (stage) stage.scrollTop = stage.scrollHeight;
       return div;
     }
 
@@ -1981,7 +1957,7 @@
     }
 
     async function sendMessage(rawText) {
-      const text = rawText.trim();
+      const text = String(rawText || "").trim();
       if (!text) return;
 
       setSidebarOpen(false);
@@ -1999,8 +1975,8 @@
       renderHistoryList();
       renderStage();
 
-      inputEl.value = "";
-      btnEl.disabled = true;
+      if (inputEl) inputEl.value = "";
+      if (btnEl) btnEl.disabled = true;
       const loadingEl = appendMessageDom({ sender: "bot", text: "Admin Simple Fit sedang menyiapkan jawaban...", showWa: false });
 
       const shouldPromptNutritionCheck = active.userTurns > 0 && (active.userTurns % NUTRITION_CHECK_INTERVAL === 0);
@@ -2044,36 +2020,46 @@
       } catch (err) {
         loadingEl.innerHTML = "<p>Gagal terhubung ke server. Silakan periksa koneksi internet dan coba kembali.</p>";
       } finally {
-        btnEl.disabled = false;
-        inputEl.focus();
+        if (btnEl) btnEl.disabled = false;
+        if (inputEl) inputEl.focus();
       }
     }
 
-    toggleBtn.addEventListener("click", () => {
-      setSidebarOpen(!workspaceEl.classList.contains("sidebar-open"));
-    });
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        setSidebarOpen(!workspaceEl.classList.contains("sidebar-open"));
+      });
+    }
 
-    sidebarCloseBtn.addEventListener("click", () => {
-      setSidebarOpen(false);
-    });
+    if (sidebarCloseBtn) {
+      sidebarCloseBtn.addEventListener("click", () => {
+        setSidebarOpen(false);
+      });
+    }
 
-    sidebarBackdropEl.addEventListener("click", () => {
-      setSidebarOpen(false);
-    });
+    if (sidebarBackdropEl) {
+      sidebarBackdropEl.addEventListener("click", () => {
+        setSidebarOpen(false);
+      });
+    }
 
-    newChatBtn.addEventListener("click", () => {
-      closeSessionMenu();
-      const fresh = createBlankSession();
-      state.sessions.unshift(fresh);
-      state.activeId = fresh.id;
-      saveSessions();
-      renderHistoryList();
-      renderStage();
-      setSidebarOpen(false);
-      inputEl.focus();
-    });
+    if (newChatBtn) {
+      newChatBtn.addEventListener("click", () => {
+        closeSessionMenu();
+        const fresh = createBlankSession();
+        state.sessions.unshift(fresh);
+        state.activeId = fresh.id;
+        saveSessions();
+        renderHistoryList();
+        renderStage();
+        setSidebarOpen(false);
+        if (inputEl) inputEl.focus();
+      });
+    }
 
-    searchHistoryEl.addEventListener("input", renderHistoryList);
+    if (searchHistoryEl) {
+      searchHistoryEl.addEventListener("input", renderHistoryList);
+    }
 
     document.querySelectorAll(".suggest-card, .chip-btn").forEach((el) => {
       el.addEventListener("click", () => {
@@ -2084,10 +2070,12 @@
       });
     });
 
-    formEl.addEventListener("submit", (e) => {
-      e.preventDefault();
-      sendMessage(inputEl.value);
-    });
+    if (formEl) {
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (inputEl) sendMessage(inputEl.value);
+      });
+    }
 
     renderHistoryList();
     renderStage();
