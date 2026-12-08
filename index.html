@@ -1554,7 +1554,16 @@
 
         let reply = extractReplyText(parsedData) || (res.ok ? "Balasan kosong diterima dari server." : `Server merespons status ${res.status}.`);
 
-        // If user is NOT asking about price, keep admin behavior inside chat and strip unwanted WA push
+        // Bersihkan simbol Markdown mentah (*, **, #, ---) agar tampilan seperti chat manusia
+        reply = reply
+          .replace(/\*\*(.*?)\*\*/g, "$1")
+          .replace(/\*(.*?)\*/g, "$1")
+          .replace(/^\s*[-*•#]+\s+/gm, "")
+          .replace(/^[-_=]{3,}\s*$/gm, "")
+          .replace(/Simple Fit Kendari/gi, "Simple Fit")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+
         if (!asksPrice) {
           reply = reply
             .replace(/lanjut\s*chat\s*whatsapp\s*evan/gi, "lanjut ngobrol di sini")
