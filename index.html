@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Fit — 3D Crystal Botanic Glass AI Wellness</title>
-  <!-- Custom SVG Favicon featuring Simple Fit's 3-Diamond Mark -->
+  <title>Simple Fit — Crystal Botanic Glass AI Wellness</title>
+  <!-- Official Simple Fit 3-Diamond Mark Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F5F3EA'/%3E%3Cg fill='%231F6230'%3E%3Crect x='26' y='8' width='17' height='17' rx='2.5' transform='rotate(45 26 8)'/%3E%3Crect x='40' y='22' width='17' height='17' rx='2.5' transform='rotate(45 40 22)'/%3E%3Crect x='26' y='36' width='17' height='17' rx='2.5' transform='rotate(45 26 36)'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,22 +22,20 @@
       --charcoal-green: #24332A;
       --muted-lime: #C5D96A;
 
-      --text-primary: #1A2920;
-      --text-secondary: #374C3F;
-      --text-muted: #566E5F;
+      --text-primary: #18271E;
+      --text-secondary: #33483B;
+      --text-muted: #536B5C;
 
-      /* Ultra-Clear 20% Glassmorphism Surfaces */
-      --glass-20: rgba(255, 255, 255, 0.20);
-      --glass-20-hover: rgba(255, 255, 255, 0.32);
-      --glass-26: rgba(255, 255, 255, 0.26);
-      --glass-rim-top: rgba(255, 255, 255, 0.88);
-      --glass-rim-side: rgba(255, 255, 255, 0.45);
-      --glass-edge-dark: rgba(31, 98, 48, 0.16);
+      /* True Crystal-Clear 16-20% Glassmorphism (No Milky Fog) */
+      --glass-clear: rgba(255, 255, 255, 0.16);
+      --glass-clear-hover: rgba(255, 255, 255, 0.28);
+      --glass-bot: rgba(255, 255, 255, 0.24);
+      --glass-rim-top: rgba(255, 255, 255, 0.90);
+      --glass-rim-side: rgba(255, 255, 255, 0.50);
       --glass-shadow:
-        0 18px 42px rgba(31, 98, 48, 0.12),
-        0 4px 12px rgba(36, 51, 42, 0.06),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
-        inset 0 -1px 1px rgba(31, 98, 48, 0.08);
+        0 14px 34px rgba(31, 98, 48, 0.11),
+        0 3px 10px rgba(36, 51, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     /* ============================================================
@@ -45,7 +43,7 @@
        ============================================================ */
     * {
       scrollbar-width: thin;
-      scrollbar-color: rgba(31, 98, 48, 0.42) rgba(255, 255, 255, 0.15);
+      scrollbar-color: rgba(31, 98, 48, 0.42) rgba(255, 255, 255, 0.12);
     }
 
     ::-webkit-scrollbar {
@@ -54,7 +52,7 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       margin: 6px 0;
     }
@@ -62,7 +60,7 @@
     ::-webkit-scrollbar-thumb {
       background: linear-gradient(180deg, rgba(31, 98, 48, 0.65), rgba(168, 185, 159, 0.85));
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.65);
     }
 
     ::-webkit-scrollbar-thumb:hover {
@@ -79,27 +77,25 @@
       padding: 0;
       height: 100%;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      /* Rich Warm Cream + Sage + Muted Lime backdrop so 20% transparent glass shines clearly */
-      background: linear-gradient(145deg, #F5F3EA 0%, #E3ECE0 46%, #CEDCC9 100%);
+      background: linear-gradient(150deg, #F5F3EA 0%, #E7EFE4 48%, #D6E3D2 100%);
       color: var(--text-primary);
       overflow: hidden;
     }
 
-    /* Richer Organic Color Mesh behind the 20% Glass Panels */
+    /* Clean Ambient Gradient Behind the 3D Botanic Wave */
     .botanical-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(circle at 15% 18%, rgba(197, 217, 106, 0.55), transparent 44%),
-        radial-gradient(circle at 85% 24%, rgba(168, 185, 159, 0.62), transparent 46%),
-        radial-gradient(circle at 76% 84%, rgba(31, 98, 48, 0.24), transparent 48%),
-        radial-gradient(circle at 22% 82%, rgba(245, 243, 234, 0.85), transparent 50%);
+        radial-gradient(circle at 12% 16%, rgba(197, 217, 106, 0.46), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(168, 185, 159, 0.52), transparent 44%),
+        radial-gradient(circle at 75% 86%, rgba(31, 98, 48, 0.22), transparent 46%);
     }
 
-    /* Fullscreen Interactive 3D Simple Fit Mark & Organic Elements Canvas */
-    #sf-3d-canvas {
+    /* Fullscreen Interactive 3D Botanic Ribbon & Flow Wave Canvas (Option A) */
+    #sf-3d-wave {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -122,7 +118,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(36, 51, 42, 0.22);
+      background: rgba(36, 51, 42, 0.20);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 90;
@@ -138,7 +134,7 @@
       pointer-events: auto;
     }
 
-    /* Crystal-Clear 20% Glass Sidebar Drawer */
+    /* Crystal Glass Sidebar Drawer */
     .glass-sidebar {
       position: fixed;
       top: 10px;
@@ -148,12 +144,12 @@
       max-width: calc(100vw - 20px);
       z-index: 100;
       border-radius: 24px;
-      background: rgba(245, 243, 234, 0.52);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(245, 243, 234, 0.56);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
       border: 1px solid var(--glass-rim-side);
       border-top: 1.5px solid var(--glass-rim-top);
-      box-shadow: 0 24px 54px rgba(31, 98, 48, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+      box-shadow: 0 24px 54px rgba(31, 98, 48, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       display: flex;
       flex-direction: column;
       transform: translateX(calc(-100% - 24px));
@@ -193,12 +189,12 @@
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.42);
       border: 1px solid rgba(255, 255, 255, 0.85);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(31, 98, 48, 0.14);
+      box-shadow: 0 4px 12px rgba(31, 98, 48, 0.12);
       flex-shrink: 0;
     }
 
@@ -206,9 +202,9 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: var(--glass-20);
-      backdrop-filter: blur(16px) saturate(175%);
-      -webkit-backdrop-filter: blur(16px) saturate(175%);
+      background: var(--glass-clear);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       border: 1px solid var(--glass-rim-side);
       border-top: 1px solid var(--glass-rim-top);
       color: var(--brand-green);
@@ -218,12 +214,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 14px rgba(31, 98, 48, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       transition: all 0.2s ease;
     }
 
     .glass-icon-btn:hover {
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.36);
       border-color: var(--brand-green);
       transform: translateY(-1px);
     }
@@ -238,21 +234,21 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(31, 98, 48, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(31, 98, 48, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: all 0.2s ease;
     }
 
     .new-chat-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(31, 98, 48, 0.32);
+      box-shadow: 0 10px 24px rgba(31, 98, 48, 0.30);
     }
 
     .sidebar-search {
       width: 100%;
       padding: 9px 12px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.34);
       color: var(--text-primary);
       font-size: 12.5px;
       outline: none;
@@ -260,7 +256,7 @@
 
     .sidebar-search:focus {
       border-color: var(--brand-green);
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.54);
     }
 
     .sidebar-body {
@@ -292,15 +288,15 @@
       gap: 6px;
       padding: 6px 8px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.55);
       transition: all 0.18s ease;
     }
 
     .chat-row.active {
-      background: rgba(197, 217, 106, 0.38);
+      background: rgba(197, 217, 106, 0.36);
       border-color: rgba(31, 98, 48, 0.45);
-      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.1);
+      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.10);
     }
 
     .chat-select-btn {
@@ -358,7 +354,7 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(36, 51, 42, 0.26);
+      background: rgba(36, 51, 42, 0.24);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -376,11 +372,11 @@
       max-width: 400px;
       padding: 20px;
       border-radius: 22px;
-      background: rgba(245, 243, 234, 0.68);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 24px 54px rgba(31, 98, 48, 0.22);
+      background: rgba(245, 243, 234, 0.72);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 24px 54px rgba(31, 98, 48, 0.20);
       animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -417,7 +413,7 @@
 
     .modal-input:focus {
       border-color: var(--brand-green);
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.82);
     }
 
     .modal-actions {
@@ -443,7 +439,7 @@
     .modal-btn.save {
       background: linear-gradient(135deg, #1F6230, #2D7A41);
       color: #F5F3EA;
-      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.25);
+      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.24);
     }
 
     /* Main Stage */
@@ -457,7 +453,7 @@
       width: 100%;
     }
 
-    /* 20% Crystal Glass Topbar */
+    /* Ultra-Clear Crystal Glass Topbar */
     .topbar {
       margin: 12px 14px 0;
       padding: 10px 16px;
@@ -466,9 +462,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--glass-20);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      background: var(--glass-clear);
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
       border: 1px solid var(--glass-rim-side);
       border-top: 1.5px solid var(--glass-rim-top);
       box-shadow: var(--glass-shadow);
@@ -485,12 +481,12 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(31, 98, 48, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       flex-shrink: 0;
     }
 
@@ -517,7 +513,7 @@
       flex-direction: column;
     }
 
-    /* Clean, Airy Welcome Hub */
+    /* Clean, Uncluttered Welcome Hub */
     .hero-hub {
       margin: auto 0;
       display: flex;
@@ -539,7 +535,6 @@
       line-height: 1.15;
       letter-spacing: -0.5px;
       color: var(--charcoal-green);
-      text-shadow: 0 2px 16px rgba(255, 255, 255, 0.75);
     }
 
     .hero-title span {
@@ -555,7 +550,7 @@
       color: var(--text-secondary);
     }
 
-    /* 4 Crystal-Clear 20% Glass Pills — Compact 2x2 Grid on both Desktop & Mobile */
+    /* 4 Crystal-Clear Glass Pills — Compact 2x2 Grid on both Desktop & Mobile */
     .quick-pills-grid {
       width: 100%;
       max-width: 520px;
@@ -569,9 +564,9 @@
     .simple-glass-pill {
       padding: 10px 12px;
       border-radius: 15px;
-      background: var(--glass-20);
-      backdrop-filter: blur(20px) saturate(185%);
-      -webkit-backdrop-filter: blur(20px) saturate(185%);
+      background: var(--glass-clear);
+      backdrop-filter: blur(16px) saturate(190%);
+      -webkit-backdrop-filter: blur(16px) saturate(190%);
       border: 1px solid var(--glass-rim-side);
       border-top: 1.5px solid var(--glass-rim-top);
       box-shadow: var(--glass-shadow);
@@ -590,13 +585,13 @@
     }
 
     .simple-glass-pill:hover {
-      background: var(--glass-20-hover);
+      background: var(--glass-clear-hover);
       border-color: rgba(31, 98, 48, 0.45);
-      box-shadow: 0 16px 32px rgba(31, 98, 48, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+      box-shadow: 0 14px 28px rgba(31, 98, 48, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .simple-glass-pill.warm:hover {
-      background: rgba(197, 217, 106, 0.28);
+      background: rgba(197, 217, 106, 0.26);
       border-color: rgba(31, 98, 48, 0.45);
     }
 
@@ -618,13 +613,13 @@
       font-size: 13.5px;
       line-height: 1.65;
       overflow-wrap: anywhere;
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
     }
 
     .msg-bubble.bot {
       align-self: flex-start;
-      background: var(--glass-26);
+      background: var(--glass-bot);
       border: 1px solid var(--glass-rim-side);
       border-top: 1.5px solid var(--glass-rim-top);
       border-left: 3.5px solid var(--brand-green);
@@ -653,7 +648,7 @@
       padding: 4px 9px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.20);
       color: var(--text-secondary);
       font-size: 10.5px;
       font-weight: 600;
@@ -662,7 +657,7 @@
     }
 
     .copy-msg-btn:hover {
-      background: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.46);
       color: var(--brand-green);
     }
 
@@ -672,7 +667,7 @@
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-bottom-right-radius: 6px;
       color: #F5F3EA;
-      box-shadow: 0 10px 24px rgba(31, 98, 48, 0.22);
+      box-shadow: 0 10px 24px rgba(31, 98, 48, 0.20);
       white-space: pre-wrap;
     }
 
@@ -687,17 +682,17 @@
       font-size: 12px;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 8px 18px rgba(31, 98, 48, 0.24);
+      box-shadow: 0 8px 18px rgba(31, 98, 48, 0.22);
     }
 
-    /* 20% Crystal Glass Composer Dock */
+    /* Ultra-Clear Crystal Glass Composer Dock */
     .composer-dock {
       margin: 0 14px 12px;
       padding: 10px 14px 12px;
       border-radius: 22px;
-      background: var(--glass-20);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      background: var(--glass-clear);
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
       border: 1px solid var(--glass-rim-side);
       border-top: 1.5px solid var(--glass-rim-top);
       box-shadow: var(--glass-shadow);
@@ -714,7 +709,7 @@
     .glass-chip {
       padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.65);
       color: var(--charcoal-green);
       font-size: 11.5px;
@@ -726,7 +721,7 @@
 
     .glass-chip:hover {
       border-color: var(--brand-green);
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.36);
       color: var(--brand-green);
     }
 
@@ -736,15 +731,14 @@
       gap: 8px;
       padding: 6px 6px 6px 15px;
       border-radius: 15px;
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.20);
       border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 1px 3px rgba(31, 98, 48, 0.08);
     }
 
     .input-bar:focus-within {
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.34);
       border-color: var(--brand-green);
-      box-shadow: 0 0 0 3px rgba(31, 98, 48, 0.14);
+      box-shadow: 0 0 0 3px rgba(31, 98, 48, 0.12);
     }
 
     .msg-input {
@@ -774,7 +768,7 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.24);
+      box-shadow: 0 6px 16px rgba(31, 98, 48, 0.22);
       transition: transform 0.16s ease, opacity 0.16s ease;
     }
 
@@ -807,9 +801,9 @@
   </style>
 </head>
 <body>
-  <!-- Organic Backdrop + Interactive 3D Simple Fit Three-Tile Mark & Botanical Solids -->
+  <!-- Ambient Backdrop + Option A: 3D Volumetric Botanic Silk Wave Passing Behind Glass Cards -->
   <div class="botanical-backdrop" aria-hidden="true"></div>
-  <canvas id="sf-3d-canvas" aria-hidden="true"></canvas>
+  <canvas id="sf-3d-wave" aria-hidden="true"></canvas>
 
   <!-- Custom Glassmorphism Rename Modal -->
   <div id="rename-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rename-modal-title">
@@ -864,7 +858,7 @@
     </aside>
 
     <div class="main-stage">
-      <!-- 20% Crystal Glass Topbar with Official Simple Fit 3-Diamond Mark -->
+      <!-- Crystal-Clear Topbar with Official Simple Fit 3-Diamond Mark -->
       <header class="topbar">
         <div class="topbar-left">
           <button id="menu-btn" class="glass-icon-btn" type="button" title="Buka Riwayat Percakapan" aria-label="Buka Riwayat Percakapan">☰</button>
@@ -890,7 +884,7 @@
             Partner santai kamu buat ngobrolin pola makan enak tapi tetap sehat, target berat badan ideal, dan komunitas olahraga seru bareng Simple Fit! 🌱
           </p>
 
-          <!-- 4 Compact 20% Glass Pills in 2x2 Grid -->
+          <!-- 4 Compact Crystal-Clear Glass Pills in 2x2 Grid -->
           <div class="quick-pills-grid">
             <button type="button" class="simple-glass-pill" data-prompt="Halo! Ceritain dong tentang komunitas Simple Fit dan gimana serunya ikut olahraga bareng Evan!">
               🏃‍♂️ Komunitas Simple Fit
@@ -935,7 +929,7 @@
       const WHATSAPP_NUMBER = "6285328515304";
       const WHATSAPP_DISPLAY = "0853-2851-5304";
       const NUTRITION_CHECK_INTERVAL = 3;
-      const STORAGE_KEY = "simplefit_crystal_glass20_v1";
+      const STORAGE_KEY = "simplefit_botanic_wave_v1";
 
       const drawerEl = document.getElementById("glass-sidebar");
       const backdropEl = document.getElementById("drawer-backdrop");
@@ -963,337 +957,187 @@
       let editingChatId = null;
 
       /* ============================================================
-         1. VOLUMETRIC 3D SIMPLE FIT 3-DIAMOND MARK + BOTANICAL PEBBLES
-            - Solid shaded 3D extruded diamond tiles (Brand Green #1F6230,
-              Sage #A8B99F, Muted Lime #C5D96A) visible right through the
-              20% crystal-clear glassmorphism panels!
+         1. OPTION A: 3D VOLUMETRIC BOTANIC RIBBON / FLOWING GLASS WAVE
+            - Smooth, sculptural 3D organic ribbons in Brand Green (#1F6230),
+              Muted Lime (#C5D96A), and Sage (#A8B99F) with 3D specular shading.
+            - Positioned gracefully behind the 2x2 glass cards & bottom dock so
+              the crystal-clear glassmorphism refracts real 3D form & color,
+              while keeping the center welcome text 100% clean & unobstructed!
          ============================================================ */
-      const sfCanvas = document.getElementById("sf-3d-canvas");
-      const ctx = sfCanvas.getContext("2d");
+      const waveCanvas = document.getElementById("sf-3d-wave");
+      const ctx = waveCanvas.getContext("2d");
 
       let width = 0;
       let height = 0;
-      let floating3D = [];
-      let botanicalOrbs = [];
       let mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-      let scrollBoost = 0;
+      let wavePhase = 0;
 
-      // Build 3 extruded 3D diamond blocks matching Simple Fit's official chevron mark
-      function createExtrudedTileVertices(cx, cy, halfSize, depth) {
-        // Diamond corners in XY plane (rotated 45 deg square)
-        const pts2D = [
-          [cx, cy - halfSize], // top
-          [cx + halfSize, cy], // right
-          [cx, cy + halfSize], // bottom
-          [cx - halfSize, cy]  // left
-        ];
-        const front = pts2D.map(p => [p[0], p[1], depth / 2]);
-        const back = pts2D.map(p => [p[0], p[1], -depth / 2]);
-        return { front, back };
+      function resizeWave() {
+        width = waveCanvas.width = window.innerWidth;
+        height = waveCanvas.height = window.innerHeight;
       }
 
-      // Simple Fit Mark has 3 diamond tiles: top-left, middle-right, bottom-left
-      const SF_MARK_OFFSETS = [
-        { dx: -0.58, dy: -0.58 },
-        { dx:  0.58, dy:  0.00 },
-        { dx: -0.58, dy:  0.58 }
-      ];
-
-      function buildScene3D() {
-        width = sfCanvas.width = window.innerWidth;
-        height = sfCanvas.height = window.innerHeight;
-
-        // Soft shaded botanical spheres / dewdrops for depth
-        botanicalOrbs = [];
-        const orbPalettes = [
-          { light: "#E7F2D0", mid: "#C5D96A", dark: "#7B9634" },
-          { light: "#DCE6D8", mid: "#A8B99F", dark: "#5D7354" },
-          { light: "#D3E7D8", mid: "#4D8B5D", dark: "#1F6230" }
-        ];
-
-        for (let i = 0; i < 16; i++) {
-          botanicalOrbs.push({
-            x: (Math.random() - 0.5) * 1400,
-            y: (Math.random() - 0.5) * 1100,
-            z: 280 + Math.random() * 820,
-            r: 14 + Math.random() * 24,
-            bobSpeed: 0.0008 + Math.random() * 0.0008,
-            bobPhase: Math.random() * Math.PI * 2,
-            pal: orbPalettes[i % orbPalettes.length]
-          });
-        }
-
-        // Solid 3D Simple Fit 3-Tile Sculptures positioned strategically behind glass panels
-        floating3D = [
-          {
-            // Prominent upper-right 3D Simple Fit Sculpture
-            x: width < 640 ? 115 : 270,
-            y: width < 640 ? -155 : -125,
-            z: 440,
-            tileRadius: width < 640 ? 34 : 46,
-            depth: 22,
-            rx: 0.28,
-            ry: -0.42,
-            rz: 0.06,
-            vx: 0.002,
-            vy: 0.0045,
-            vz: 0.001,
-            floatOffset: 0.3,
-            colors: {
-              front: "#267339",
-              sideDark: "#164622",
-              sideLight: "#49965C",
-              specular: "rgba(255, 255, 255, 0.45)"
-            }
-          },
-          {
-            // Lower-left 3D Simple Fit Sculpture (shines right through bottom glass dock!)
-            x: width < 640 ? -105 : -260,
-            y: width < 640 ? 185 : 155,
-            z: 460,
-            tileRadius: width < 640 ? 32 : 44,
-            depth: 20,
-            rx: -0.24,
-            ry: 0.48,
-            rz: -0.05,
-            vx: -0.002,
-            vy: -0.004,
-            vz: 0.001,
-            floatOffset: 2.2,
-            colors: {
-              front: "#7C9B6E",
-              sideDark: "#4B6441",
-              sideLight: "#B6C9AE",
-              specular: "rgba(255, 255, 255, 0.52)"
-            }
-          },
-          {
-            // Mid-right Muted Lime 3D Simple Fit Sculpture behind the 2x2 glass buttons
-            x: width < 640 ? 95 : 210,
-            y: width < 640 ? 65 : 75,
-            z: 540,
-            tileRadius: width < 640 ? 28 : 38,
-            depth: 18,
-            rx: 0.2,
-            ry: -0.35,
-            rz: 0.04,
-            vx: 0.0015,
-            vy: 0.0035,
-            vz: -0.001,
-            floatOffset: 4.1,
-            colors: {
-              front: "#B5CC54",
-              sideDark: "#7E9429",
-              sideLight: "#DCEB96",
-              specular: "rgba(255, 255, 255, 0.55)"
-            }
-          }
-        ];
-      }
-
-      window.addEventListener("resize", buildScene3D);
-
+      window.addEventListener("resize", resizeWave);
       window.addEventListener("mousemove", function (e) {
         mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
         mouse.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
       });
+      resizeWave();
 
-      window.addEventListener("wheel", function (e) {
-        scrollBoost += Math.sign(e.deltaY) * 0.03;
-      }, { passive: true });
+      function draw3DRibbon(options) {
+        const {
+          baseYRatio,
+          amp1,
+          amp2,
+          freq1,
+          freq2,
+          speed,
+          thickness,
+          parallaxX,
+          parallaxY,
+          colorTop,
+          colorMid,
+          colorBottom,
+          alpha,
+          time
+        } = options;
 
-      viewportEl.addEventListener("scroll", function () {
-        scrollBoost = 0.025;
-      }, { passive: true });
+        const segments = 90;
+        const stepX = (width + 160) / segments;
+        const startX = -80;
+        const baseY = height * baseYRatio + mouse.y * parallaxY;
+        const shiftX = mouse.x * parallaxX;
 
-      window.addEventListener("click", function () {
-        for (let i = 0; i < floating3D.length; i++) {
-          floating3D[i].vy += (Math.random() - 0.5) * 0.035;
-          floating3D[i].rx += (Math.random() - 0.5) * 0.14;
+        const topPts = [];
+        const botPts = [];
+
+        for (let i = 0; i <= segments; i++) {
+          const x = startX + i * stepX;
+          const nx = (x + shiftX) / Math.max(width, 600);
+
+          // Organic 3D wave spine
+          const waveY =
+            Math.sin(nx * freq1 + time * speed) * amp1 +
+            Math.cos(nx * freq2 - time * speed * 0.7) * amp2;
+
+          // Perspective thickness modulation so the ribbon twists smoothly in 3D space
+          const twist = Math.sin(nx * (freq1 * 0.85) + time * speed * 1.15);
+          const localThickness = thickness * (0.62 + 0.48 * (twist * 0.5 + 0.5));
+
+          const centerY = baseY + waveY;
+          topPts.push({ x: x, y: centerY - localThickness * 0.5 });
+          botPts.push({ x: x, y: centerY + localThickness * 0.5 });
         }
-      });
 
-      buildScene3D();
+        // Fill volumetric ribbon body with 3D cylindrical lighting gradient
+        const grad = ctx.createLinearGradient(0, baseY - amp1 - thickness, 0, baseY + amp1 + thickness);
+        grad.addColorStop(0, colorTop);
+        grad.addColorStop(0.48, colorMid);
+        grad.addColorStop(1, colorBottom);
 
-      function rotate3D(pt, rx, ry, rz) {
-        let x = pt[0], y = pt[1], z = pt[2];
-        let cos = Math.cos(rx), sin = Math.sin(rx);
-        let y1 = y * cos - z * sin;
-        let z1 = y * sin + z * cos;
-        y = y1; z = z1;
-
-        cos = Math.cos(ry); sin = Math.sin(ry);
-        let x2 = x * cos + z * sin;
-        let z2 = -x * sin + z * cos;
-        x = x2; z = z2;
-
-        cos = Math.cos(rz); sin = Math.sin(rz);
-        let x3 = x * cos - y * sin;
-        let y3 = x * sin + y * cos;
-        return [x3, y3, z];
-      }
-
-      function drawPolygon(pts, fillStyle, strokeStyle) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
         ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) {
-          ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.moveTo(topPts[0].x, topPts[0].y);
+        for (let i = 1; i < topPts.length; i++) {
+          ctx.lineTo(topPts[i].x, topPts[i].y);
+        }
+        for (let i = botPts.length - 1; i >= 0; i--) {
+          ctx.lineTo(botPts[i].x, botPts[i].y);
         }
         ctx.closePath();
-        if (fillStyle) {
-          ctx.fillStyle = fillStyle;
-          ctx.fill();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Crisp 3D rim highlight along the upper crest of the ribbon
+        ctx.beginPath();
+        ctx.moveTo(topPts[0].x, topPts[0].y);
+        for (let i = 1; i < topPts.length; i++) {
+          ctx.lineTo(topPts[i].x, topPts[i].y);
         }
-        if (strokeStyle) {
-          ctx.strokeStyle = strokeStyle;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Soft shadow rim along the lower edge for depth
+        ctx.beginPath();
+        ctx.moveTo(botPts[0].x, botPts[0].y);
+        for (let i = 1; i < botPts.length; i++) {
+          ctx.lineTo(botPts[i].x, botPts[i].y);
         }
+        ctx.strokeStyle = "rgba(31, 98, 48, 0.24)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
       }
 
-      function renderScene3D(time) {
+      function renderWave3D(now) {
+        const time = now * 0.001;
         ctx.clearRect(0, 0, width, height);
 
-        mouse.x += (mouse.targetX - mouse.x) * 0.055;
-        mouse.y += (mouse.targetY - mouse.y) * 0.055;
-        scrollBoost *= 0.92;
+        mouse.x += (mouse.targetX - mouse.x) * 0.05;
+        mouse.y += (mouse.targetY - mouse.y) * 0.05;
 
-        const cx = width / 2;
-        const cy = height / 2;
-        const fov = 480;
+        // 1. Soft Sage background ribbon sweeping gently across the upper-back
+        draw3DRibbon({
+          baseYRatio: 0.16,
+          amp1: 28,
+          amp2: 14,
+          freq1: 4.2,
+          freq2: 7.5,
+          speed: 0.45,
+          thickness: 68,
+          parallaxX: 36,
+          parallaxY: 16,
+          colorTop: "#DCE7D6",
+          colorMid: "#A8B99F",
+          colorBottom: "#7B9371",
+          alpha: 0.48,
+          time: time
+        });
 
-        // 1. Render 3D Shaded Botanical Spheres / Dewdrops
-        for (let i = 0; i < botanicalOrbs.length; i++) {
-          const orb = botanicalOrbs[i];
-          const bobY = Math.sin(time * orb.bobSpeed + orb.bobPhase) * 18;
-          const scale = fov / orb.z;
-          const sx = cx + (orb.x - mouse.x * 160) * scale;
-          const sy = cy + (orb.y + bobY - mouse.y * 160) * scale;
-          const sr = Math.max(4, orb.r * scale);
+        // 2. Muted Lime sculptural 3D ribbon sweeping right behind the 2x2 glass buttons
+        draw3DRibbon({
+          baseYRatio: 0.64,
+          amp1: 36,
+          amp2: 18,
+          freq1: 4.8,
+          freq2: 8.2,
+          speed: 0.62,
+          thickness: 86,
+          parallaxX: -54,
+          parallaxY: 22,
+          colorTop: "#E6F2B8",
+          colorMid: "#C5D96A",
+          colorBottom: "#8EA636",
+          alpha: 0.68,
+          time: time + 1.4
+        });
 
-          if (sx > -60 && sx < width + 60 && sy > -60 && sy < height + 60) {
-            const grad = ctx.createRadialGradient(
-              sx - sr * 0.32, sy - sr * 0.32, sr * 0.1,
-              sx, sy, sr
-            );
-            grad.addColorStop(0, orb.pal.light);
-            grad.addColorStop(0.55, orb.pal.mid);
-            grad.addColorStop(1, orb.pal.dark);
+        // 3. Deep Brand Green foreground 3D silk wave flowing behind the bottom glass composer dock
+        draw3DRibbon({
+          baseYRatio: 0.84,
+          amp1: 32,
+          amp2: 16,
+          freq1: 5.2,
+          freq2: 9.0,
+          speed: 0.75,
+          thickness: 96,
+          parallaxX: 68,
+          parallaxY: 28,
+          colorTop: "#49965C",
+          colorMid: "#1F6230",
+          colorBottom: "#144220",
+          alpha: 0.62,
+          time: time + 3.1
+        });
 
-            ctx.save();
-            ctx.globalAlpha = 0.72;
-            ctx.beginPath();
-            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-            ctx.fillStyle = grad;
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-
-        // 2. Render Solid Volumetric 3D Simple Fit 3-Diamond Sculptures
-        for (let i = 0; i < floating3D.length; i++) {
-          const obj = floating3D[i];
-          obj.rx += obj.vx;
-          obj.ry += obj.vy + scrollBoost * 0.25;
-          obj.rz += obj.vz;
-
-          // Gentle cruise speed recovery
-          obj.vy += ((i % 2 === 0 ? 0.004 : -0.004) - obj.vy) * 0.03;
-
-          const bobY = Math.sin(time * 0.0012 + obj.floatOffset) * 18;
-          const scale = fov / obj.z;
-          const ox = cx + (obj.x - mouse.x * 210) * scale;
-          const oy = cy + (obj.y + bobY - mouse.y * 210) * scale;
-
-          // Collect all faces across the 3 diamond tiles so we can painter-sort by Z depth!
-          const faces = [];
-
-          for (let t = 0; t < SF_MARK_OFFSETS.length; t++) {
-            const tileCenterX = SF_MARK_OFFSETS[t].dx * (obj.tileRadius * 1.92);
-            const tileCenterY = SF_MARK_OFFSETS[t].dy * (obj.tileRadius * 1.92);
-            const geom = createExtrudedTileVertices(tileCenterX, tileCenterY, obj.tileRadius * 0.88, obj.depth);
-
-            const rotFront = geom.front.map(v => rotate3D(v, obj.rx, obj.ry, obj.rz));
-            const rotBack = geom.back.map(v => rotate3D(v, obj.rx, obj.ry, obj.rz));
-
-            const projFront = rotFront.map(v => ({
-              x: ox + v[0] * scale,
-              y: oy + v[1] * scale,
-              z: v[2]
-            }));
-
-            const projBack = rotBack.map(v => ({
-              x: ox + v[0] * scale,
-              y: oy + v[1] * scale,
-              z: v[2]
-            }));
-
-            // Front face
-            const frontZ = projFront.reduce((acc, p) => acc + p.z, 0) / 4;
-            faces.push({
-              pts: projFront,
-              z: frontZ,
-              fill: obj.colors.front,
-              stroke: obj.colors.specular,
-              isCap: true
-            });
-
-            // Back face
-            const backZ = projBack.reduce((acc, p) => acc + p.z, 0) / 4;
-            faces.push({
-              pts: projBack,
-              z: backZ,
-              fill: obj.colors.sideDark,
-              stroke: null,
-              isCap: false
-            });
-
-            // 4 Extruded bevel side walls
-            for (let s = 0; s < 4; s++) {
-              const next = (s + 1) % 4;
-              const quad = [projFront[s], projFront[next], projBack[next], projBack[s]];
-              const avgZ = (quad[0].z + quad[1].z + quad[2].z + quad[3].z) / 4;
-              const sideColor = (s === 0 || s === 3) ? obj.colors.sideLight : obj.colors.sideDark;
-              faces.push({
-                pts: quad,
-                z: avgZ,
-                fill: sideColor,
-                stroke: "rgba(255,255,255,0.22)",
-                isCap: false
-              });
-            }
-          }
-
-          // Painter's algorithm: draw furthest faces first, closest faces last
-          faces.sort((a, b) => a.z - b.z);
-
-          ctx.save();
-          ctx.globalAlpha = 0.88;
-          for (let f = 0; f < faces.length; f++) {
-            const face = faces[f];
-            drawPolygon(face.pts, face.fill, face.stroke);
-
-            // Subtle glossy sheen on front-facing caps
-            if (face.isCap && face.z > 0) {
-              const grad = ctx.createLinearGradient(
-                face.pts[3].x, face.pts[0].y,
-                face.pts[1].x, face.pts[2].y
-              );
-              grad.addColorStop(0, "rgba(255, 255, 255, 0.34)");
-              grad.addColorStop(0.55, "rgba(255, 255, 255, 0.04)");
-              grad.addColorStop(1, "rgba(0, 0, 0, 0.12)");
-              drawPolygon(face.pts, grad, null);
-            }
-          }
-          ctx.restore();
-        }
-
-        requestAnimationFrame(renderScene3D);
+        requestAnimationFrame(renderWave3D);
       }
-      requestAnimationFrame(renderScene3D);
+      requestAnimationFrame(renderWave3D);
 
       /* ============================================================
-         2. 3D TILT EFFECT ON 20% CRYSTAL GLASS PILLS
+         2. 3D TILT EFFECT ON CRYSTAL GLASS PILLS
          ============================================================ */
       document.querySelectorAll(".simple-glass-pill").forEach(function (card) {
         card.addEventListener("mousemove", function (e) {
