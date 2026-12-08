@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SimpleFit Kendari — Nutrition AI Hub (Interactive Cyberpunk Glass)</title>
+  <title>Simple Fit — Nutrition & Community</title>
   <style>
     * {
       box-sizing: border-box;
@@ -20,7 +20,7 @@
       margin: 0;
       min-height: 100vh;
       font-family: "Segoe UI", "Rajdhani", system-ui, -apple-system, sans-serif;
-      background-color: #04010d;
+      background-color: #050210;
       color: #f8fafc;
       display: flex;
       justify-content: center;
@@ -35,14 +35,14 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, #11072e 0%, #04010c 100%);
+      background: radial-gradient(circle at 50% 45%, #120832 0%, #04010c 100%);
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(44px);
-      opacity: 0.92;
+      filter: blur(48px);
+      opacity: 0.88;
       will-change: transform;
     }
 
@@ -78,7 +78,7 @@
       height: 240px;
       top: 10%;
       right: 20%;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.55) 0%, rgba(250, 204, 21, 0) 72%);
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.5) 0%, rgba(250, 204, 21, 0) 72%);
       animation: driftOne 7.5s ease-in-out infinite alternate-reverse;
     }
 
@@ -94,8 +94,8 @@
       height: 340px;
       top: 6%;
       left: 16%;
-      border: 2px dashed rgba(255, 0, 127, 0.5);
-      box-shadow: 0 0 28px rgba(255, 0, 127, 0.35), inset 0 0 24px rgba(255, 0, 127, 0.2);
+      border: 2px dashed rgba(255, 0, 127, 0.48);
+      box-shadow: 0 0 28px rgba(255, 0, 127, 0.3), inset 0 0 24px rgba(255, 0, 127, 0.18);
       animation: spinSlow 24s linear infinite;
     }
 
@@ -104,11 +104,101 @@
       height: 410px;
       bottom: 4%;
       right: 14%;
-      border: 2px solid rgba(0, 240, 255, 0.45);
+      border: 2px solid rgba(0, 240, 255, 0.42);
       border-top-color: transparent;
-      border-bottom-color: rgba(250, 204, 21, 0.65);
-      box-shadow: 0 0 34px rgba(0, 240, 255, 0.35), inset 0 0 24px rgba(0, 240, 255, 0.2);
+      border-bottom-color: rgba(250, 204, 21, 0.6);
+      box-shadow: 0 0 34px rgba(0, 240, 255, 0.3), inset 0 0 24px rgba(0, 240, 255, 0.18);
       animation: spinReverse 18s linear infinite;
+    }
+
+    /* Extra Interactive 3D & Kinetic Elements ("Alay Mode") */
+    .kinetic-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      perspective: 1100px;
+      overflow: hidden;
+    }
+
+    .cube-3d-wrap {
+      position: absolute;
+      top: 17%;
+      right: 10%;
+      width: 74px;
+      height: 74px;
+      transform-style: preserve-3d;
+      animation: spinCube3D 11s linear infinite;
+      opacity: 0.78;
+    }
+
+    .cube-face {
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border: 1.5px solid rgba(0, 240, 255, 0.65);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 0, 127, 0.1));
+      box-shadow: inset 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+
+    .cube-face.front  { transform: translateZ(37px); }
+    .cube-face.back   { transform: rotateY(180deg) translateZ(37px); border-color: rgba(255, 0, 127, 0.65); }
+    .cube-face.right  { transform: rotateY(90deg) translateZ(37px); }
+    .cube-face.left   { transform: rotateY(-90deg) translateZ(37px); border-color: rgba(250, 204, 21, 0.65); }
+    .cube-face.top    { transform: rotateX(90deg) translateZ(37px); }
+    .cube-face.bottom { transform: rotateX(-90deg) translateZ(37px); border-color: rgba(168, 85, 247, 0.65); }
+
+    @keyframes spinCube3D {
+      0% { transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg); }
+      50% { transform: rotateX(210deg) rotateY(180deg) rotateZ(20deg); }
+      100% { transform: rotateX(378deg) rotateY(360deg) rotateZ(0deg); }
+    }
+
+    .holo-diamond {
+      position: absolute;
+      bottom: 18%;
+      left: 8%;
+      width: 56px;
+      height: 56px;
+      transform: rotate(45deg);
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.35), inset 0 0 14px rgba(255, 0, 127, 0.25);
+      animation: diamondPulse 4.2s ease-in-out infinite;
+    }
+
+    @keyframes diamondPulse {
+      0%, 100% { transform: rotate(45deg) scale(0.92); opacity: 0.65; }
+      50% { transform: rotate(135deg) scale(1.12); opacity: 0.95; }
+    }
+
+    .cursor-trail {
+      position: fixed;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.16) 0%, rgba(255, 0, 127, 0.08) 45%, rgba(0, 0, 0, 0) 72%);
+      transform: translate(-50%, -50%);
+      transition: left 0.12s ease-out, top 0.12s ease-out;
+      filter: blur(8px);
+    }
+
+    .spark-burst {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 50;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan), 0 0 20px var(--magenta);
+      animation: burstFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFade {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.6); opacity: 0; }
     }
 
     /* Animated Moving Cyber Grid */
@@ -116,8 +206,8 @@
       position: absolute;
       inset: -40px;
       background-image:
-        linear-gradient(rgba(0, 240, 255, 0.13) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 0, 127, 0.13) 1px, transparent 1px);
+        linear-gradient(rgba(0, 240, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 127, 0.12) 1px, transparent 1px);
       background-size: 40px 40px;
       mask-image: radial-gradient(circle at center, black 48%, transparent 94%);
       -webkit-mask-image: radial-gradient(circle at center, black 48%, transparent 94%);
@@ -184,30 +274,30 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1020px;
+      max-width: 1060px;
       height: 88vh;
-      max-height: 800px;
+      max-height: 820px;
       display: flex;
       gap: 16px;
       padding: 0 16px;
     }
 
-    /* Frosted Glass Sidebar */
+    /* Balanced Frosted Glass Sidebar (Not Over-Blinding) */
     .sidebar {
-      width: 270px;
+      width: 288px;
       flex-shrink: 0;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
-      backdrop-filter: blur(28px) saturate(210%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.48);
-      border-left: 1.5px solid rgba(255, 255, 255, 0.36);
-      border-right: 1px solid rgba(255, 0, 127, 0.5);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.45);
+      background: linear-gradient(155deg, rgba(16, 12, 34, 0.76) 0%, rgba(10, 8, 22, 0.68) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: 1px solid rgba(255, 0, 127, 0.36);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.34);
       border-radius: 24px;
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.55),
-        0 0 26px rgba(255, 0, 127, 0.22),
-        inset 0 1px 1px rgba(255, 255, 255, 0.48);
+        0 20px 50px rgba(0, 0, 0, 0.62),
+        0 0 22px rgba(255, 0, 127, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -223,8 +313,8 @@
 
     .sidebar-top {
       padding: 15px 14px 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -243,135 +333,238 @@
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: #ffffff;
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.85);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.65);
       white-space: nowrap;
     }
 
     .new-chat-btn {
       width: 100%;
       padding: 9px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 13px;
-      background: linear-gradient(135deg, rgba(255, 0, 127, 0.9), rgba(0, 240, 255, 0.9));
+      background: linear-gradient(135deg, rgba(255, 0, 127, 0.88), rgba(0, 240, 255, 0.88));
       color: #05020f;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.4px;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(255, 0, 127, 0.45);
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.32);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .new-chat-btn:hover {
       transform: translateY(-1px) scale(1.01);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.5);
     }
 
     .search-history {
       width: 100%;
       padding: 8px 11px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
       color: #ffffff;
       font-size: 12px;
       outline: none;
     }
 
     .search-history::placeholder {
-      color: rgba(255, 255, 255, 0.58);
+      color: rgba(255, 255, 255, 0.52);
     }
 
     .search-history:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
     }
 
-    .history-label {
-      padding: 10px 14px 4px;
+    .history-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 12px;
+    }
+
+    .history-section-label {
+      padding: 11px 14px 5px;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: rgba(245, 208, 254, 0.72);
+      color: rgba(245, 208, 254, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .history-list {
-      flex: 1;
-      padding: 6px 11px 12px;
-      overflow-y: auto;
+      padding: 2px 11px 8px;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .history-item {
-      padding: 10px 12px;
+    .history-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px 6px 11px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .history-row:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(0, 240, 255, 0.45);
+    }
+
+    .history-row.active {
+      background: linear-gradient(120deg, rgba(255, 0, 127, 0.22), rgba(0, 240, 255, 0.18));
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 4px 16px rgba(0, 240, 255, 0.16);
+    }
+
+    .history-select-btn {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
       color: #f1f5f9;
       font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
       text-align: left;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+      padding: 4px 2px;
     }
 
-    .history-item:hover {
-      transform: translateX(3px);
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(0, 240, 255, 0.65);
-    }
-
-    .history-item.active {
-      background: linear-gradient(120deg, rgba(255, 0, 127, 0.3), rgba(0, 240, 255, 0.25));
-      border-top: 1px solid rgba(255, 255, 255, 0.58);
-      border-left: 1px solid rgba(255, 255, 255, 0.45);
-      border-right: 1px solid rgba(0, 240, 255, 0.8);
-      border-bottom: 1px solid rgba(255, 0, 127, 0.8);
+    .history-row.active .history-select-btn {
       color: #ffffff;
       font-weight: 700;
-      box-shadow: 0 4px 18px rgba(0, 240, 255, 0.25);
     }
 
-    /* Main Frosted Glass Chat Shell */
+    .pin-indicator {
+      color: var(--yellow);
+      font-size: 11px;
+      margin-right: 4px;
+    }
+
+    .more-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(248, 250, 252, 0.78);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .more-btn:hover, .more-btn.open {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(0, 240, 255, 0.5);
+      color: #ffffff;
+    }
+
+    /* Context Action Menu for History Items */
+    .session-menu {
+      position: fixed;
+      z-index: 60;
+      min-width: 162px;
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(14, 10, 30, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 0, 127, 0.22);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .session-menu.open {
+      display: flex;
+    }
+
+    .menu-action-btn {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .menu-action-btn:hover {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+    }
+
+    .menu-action-btn.danger:hover {
+      background: rgba(255, 0, 127, 0.2);
+      color: #ff66b2;
+    }
+
+    .empty-history-note {
+      padding: 6px 14px;
+      font-size: 11.5px;
+      color: rgba(226, 232, 240, 0.52);
+      font-style: italic;
+    }
+
+    /* Main Frosted Glass Chat Shell (Balanced Opacity so it doesn't over-glow) */
     .chat-shell {
       flex: 1;
       min-width: 0;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 100%);
-      backdrop-filter: blur(30px) saturate(215%);
-      -webkit-backdrop-filter: blur(30px) saturate(215%);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.52);
-      border-left: 1.5px solid rgba(255, 255, 255, 0.38);
-      border-right: 1px solid rgba(0, 240, 255, 0.52);
-      border-bottom: 1px solid rgba(255, 0, 127, 0.48);
+      background: linear-gradient(155deg, rgba(16, 12, 34, 0.72) 0%, rgba(9, 7, 20, 0.64) 100%);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      border-top: 1px solid rgba(255, 255, 255, 0.26);
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      border-right: 1px solid rgba(0, 240, 255, 0.36);
+      border-bottom: 1px solid rgba(255, 0, 127, 0.34);
       border-radius: 26px;
       box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.62),
-        0 0 40px rgba(0, 240, 255, 0.2),
-        inset 0 1px 2px rgba(255, 255, 255, 0.52);
+        0 28px 70px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(0, 240, 255, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
     }
 
-    /* Animated Light Sheen Sweep across the Glass */
+    /* Subtle Light Sheen Sweep across the Glass */
     .chat-shell::after {
       content: "";
       position: absolute;
       top: -50%;
       left: -60%;
-      width: 45%;
+      width: 40%;
       height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), transparent);
       transform: rotate(24deg);
-      animation: glassSweep 9s ease-in-out infinite;
+      animation: glassSweep 10s ease-in-out infinite;
       pointer-events: none;
       z-index: 0;
     }
@@ -388,8 +581,8 @@
 
     .header {
       padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.07);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -399,7 +592,7 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
@@ -407,11 +600,11 @@
       width: 35px;
       height: 35px;
       border-radius: 11px;
-      border-top: 1px solid rgba(255, 255, 255, 0.5);
-      border-left: 1px solid rgba(255, 255, 255, 0.4);
-      border-right: 1px solid rgba(255, 0, 127, 0.65);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.65);
-      background: rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.34);
+      border-left: 1px solid rgba(255, 255, 255, 0.26);
+      border-right: 1px solid rgba(255, 0, 127, 0.5);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.5);
+      background: rgba(255, 255, 255, 0.07);
       color: #ffffff;
       font-size: 15px;
       font-weight: 800;
@@ -425,7 +618,7 @@
 
     .toggle-btn:hover {
       transform: scale(1.06);
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
     }
 
     .pulse-dot {
@@ -433,7 +626,7 @@
       height: 10px;
       border-radius: 50%;
       background: #00f0ff;
-      box-shadow: 0 0 10px #00f0ff, 0 0 22px #00f0ff;
+      box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
       animation: pulseBeacon 1.8s ease-in-out infinite;
       flex-shrink: 0;
     }
@@ -444,21 +637,31 @@
     }
 
     .header-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
+      letter-spacing: 0.8px;
       color: #ffffff;
-      text-shadow: 0 0 14px rgba(0, 240, 255, 0.65);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
     }
 
     .header-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: #f5d0fe;
       margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sub-sep {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .sub-highlight {
+      color: #ffffff;
+      font-weight: 700;
     }
 
     .badge-hub {
@@ -470,8 +673,8 @@
       border-radius: 999px;
       color: #05020f;
       background: linear-gradient(135deg, #facc15, #00f0ff);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.38);
       flex-shrink: 0;
     }
 
@@ -486,7 +689,7 @@
     /* Welcome / Empty State (Before Chat Starts) */
     .welcome-hero {
       flex: 1;
-      padding: 26px 24px 18px;
+      padding: 24px 24px 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -510,19 +713,18 @@
       gap: 7px;
       padding: 5px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(0, 240, 255, 0.38);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: #00f0ff;
-      margin-bottom: 14px;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+      margin-bottom: 12px;
     }
 
     .hero-heading {
-      font-size: 34px;
+      font-size: 33px;
       font-weight: 800;
       line-height: 1.15;
       margin: 0 0 10px;
@@ -549,20 +751,18 @@
     .hero-pill-word {
       padding: 3px 14px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255, 0, 127, 0.28), rgba(0, 240, 255, 0.26));
-      border: 1.5px solid rgba(0, 240, 255, 0.7);
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      background-clip: padding-box;
+      background: linear-gradient(135deg, rgba(255, 0, 127, 0.24), rgba(0, 240, 255, 0.22));
+      border: 1.5px solid rgba(0, 240, 255, 0.6);
       color: #ffffff;
-      text-shadow: 0 0 14px rgba(0, 240, 255, 0.75);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
     }
 
     .hero-sub {
-      max-width: 520px;
+      max-width: 540px;
       font-size: 13.5px;
       line-height: 1.55;
       color: rgba(241, 245, 249, 0.86);
-      margin: 0 0 22px;
+      margin: 0 0 20px;
     }
 
     .typing-badge {
@@ -570,10 +770,10 @@
       font-weight: 700;
     }
 
-    /* Interactive 4-Card Suggestion Grid (Inspired by Reference Layout) */
+    /* Interactive 4-Card Suggestion Grid */
     .suggestion-grid {
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
@@ -586,17 +786,15 @@
       text-align: left;
       cursor: pointer;
       color: #ffffff;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
-      backdrop-filter: blur(20px) saturate(200%);
-      -webkit-backdrop-filter: blur(20px) saturate(200%);
-      border-top: 1px solid rgba(255, 255, 255, 0.48);
-      border-left: 1px solid rgba(255, 255, 255, 0.36);
-      border-right: 1px solid rgba(0, 240, 255, 0.38);
-      border-bottom: 1px solid rgba(255, 0, 127, 0.38);
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border-top: 1px solid rgba(255, 255, 255, 0.26);
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      border-right: 1px solid rgba(0, 240, 255, 0.3);
+      border-bottom: 1px solid rgba(255, 0, 127, 0.3);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
       animation: cardFloat 5s ease-in-out infinite;
     }
 
@@ -613,10 +811,7 @@
       animation-play-state: paused;
       transform: translateY(-5px) scale(1.02);
       border-color: var(--cyan);
-      box-shadow:
-        0 16px 34px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(0, 240, 255, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.48), 0 0 20px rgba(0, 240, 255, 0.28);
     }
 
     .card-tag {
@@ -631,10 +826,10 @@
       color: #05020f;
     }
 
-    .tag-cyan { background: linear-gradient(135deg, #00f0ff, #67e8f9); box-shadow: 0 0 12px rgba(0, 240, 255, 0.45); }
-    .tag-pink { background: linear-gradient(135deg, #ff007f, #f472b6); color: #fff; box-shadow: 0 0 12px rgba(255, 0, 127, 0.45); }
-    .tag-gold { background: linear-gradient(135deg, #facc15, #fb923c); box-shadow: 0 0 12px rgba(250, 204, 21, 0.45); }
-    .tag-violet { background: linear-gradient(135deg, #c084fc, #38bdf8); box-shadow: 0 0 12px rgba(192, 132, 252, 0.45); }
+    .tag-cyan { background: linear-gradient(135deg, #00f0ff, #67e8f9); }
+    .tag-pink { background: linear-gradient(135deg, #ff007f, #f472b6); color: #fff; }
+    .tag-gold { background: linear-gradient(135deg, #facc15, #fb923c); }
+    .tag-violet { background: linear-gradient(135deg, #c084fc, #38bdf8); }
 
     .card-title {
       font-size: 13.5px;
@@ -669,8 +864,8 @@
       font-size: 13.5px;
       line-height: 1.54;
       white-space: pre-wrap;
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
       animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -681,32 +876,26 @@
 
     .bubble.bot {
       align-self: flex-start;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(0, 240, 255, 0.06));
-      border-top: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(0, 240, 255, 0.04));
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
       border-left: 2px solid #00f0ff;
-      border-right: 1px solid rgba(0, 240, 255, 0.35);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: 1px solid rgba(0, 240, 255, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       color: #ffffff;
       border-bottom-left-radius: 6px;
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 0 18px rgba(0, 240, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
     }
 
     .bubble.user {
       align-self: flex-end;
-      background: linear-gradient(145deg, rgba(255, 0, 127, 0.34), rgba(168, 85, 247, 0.24));
-      border-top: 1px solid rgba(255, 255, 255, 0.48);
+      background: linear-gradient(145deg, rgba(255, 0, 127, 0.26), rgba(168, 85, 247, 0.18));
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
       border-right: 2px solid #ff007f;
-      border-left: 1px solid rgba(255, 0, 127, 0.4);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 1px solid rgba(255, 0, 127, 0.32);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border-bottom-right-radius: 6px;
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 0 20px rgba(255, 0, 127, 0.24);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
     }
 
     .wa-btn {
@@ -721,15 +910,15 @@
       text-transform: uppercase;
       color: #05020f;
       background: linear-gradient(135deg, #facc15, #00f0ff);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
     }
 
     /* Bottom Frosted Glass Input Dock + Quick Chips */
     .input-dock {
       padding: 11px 15px 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .quick-chips {
@@ -743,8 +932,8 @@
     .chip-btn {
       padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(0, 240, 255, 0.38);
-      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      background: rgba(255, 255, 255, 0.06);
       color: #e2e8f0;
       font-size: 11px;
       font-weight: 600;
@@ -754,7 +943,7 @@
     }
 
     .chip-btn:hover {
-      background: rgba(0, 240, 255, 0.2);
+      background: rgba(0, 240, 255, 0.18);
       border-color: var(--cyan);
       color: #ffffff;
       transform: translateY(-1px);
@@ -766,17 +955,14 @@
       gap: 8px;
       padding: 6px 6px 6px 16px;
       border-radius: 22px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
-      backdrop-filter: blur(22px) saturate(200%);
-      -webkit-backdrop-filter: blur(22px) saturate(200%);
-      border-top: 1px solid rgba(255, 255, 255, 0.52);
-      border-left: 1px solid rgba(255, 255, 255, 0.42);
-      border-right: 1px solid rgba(0, 240, 255, 0.6);
-      border-bottom: 1px solid rgba(255, 0, 127, 0.55);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
-        0 8px 24px rgba(0, 0, 0, 0.35),
-        0 0 22px rgba(0, 240, 255, 0.18);
+      background: rgba(255, 255, 255, 0.065);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      border-right: 1px solid rgba(0, 240, 255, 0.42);
+      border-bottom: 1px solid rgba(255, 0, 127, 0.42);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
 
     input#prompt-input {
@@ -790,12 +976,12 @@
     }
 
     input#prompt-input::placeholder {
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.62);
     }
 
     .send-btn {
       padding: 9px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 16px;
       background: linear-gradient(135deg, #ff007f, #00f0ff);
       color: #05020f;
@@ -804,13 +990,13 @@
       letter-spacing: 0.5px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(255, 0, 127, 0.5);
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.36);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .send-btn:hover:not(:disabled) {
       transform: scale(1.04);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.7);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.55);
     }
 
     .send-btn:disabled {
@@ -829,7 +1015,7 @@
         top: 0;
         bottom: 0;
         z-index: 20;
-        background: linear-gradient(155deg, rgba(24, 14, 54, 0.88), rgba(10, 6, 26, 0.84));
+        background: rgba(13, 9, 28, 0.94);
       }
       .workspace.sidebar-closed .sidebar {
         width: 0;
@@ -841,10 +1027,15 @@
       .hero-heading {
         font-size: 26px;
       }
+      .cube-3d-wrap, .holo-diamond {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="cursor-trail" id="cursor-trail"></div>
+
   <div class="neon-stage">
     <div class="cyber-grid"></div>
     <div class="orb orb-1"></div>
@@ -856,54 +1047,87 @@
     <div class="particles" id="particles"></div>
   </div>
 
+  <div class="kinetic-layer" aria-hidden="true">
+    <div class="cube-3d-wrap" id="cube-3d">
+      <div class="cube-face front"></div>
+      <div class="cube-face back"></div>
+      <div class="cube-face right"></div>
+      <div class="cube-face left"></div>
+      <div class="cube-face top"></div>
+      <div class="cube-face bottom"></div>
+    </div>
+    <div class="holo-diamond"></div>
+  </div>
+
+  <div id="session-menu" class="session-menu" role="menu">
+    <button type="button" class="menu-action-btn" id="menu-pin-btn">📌 Sematkan</button>
+    <button type="button" class="menu-action-btn" id="menu-rename-btn">✏️ Ganti Nama</button>
+    <button type="button" class="menu-action-btn danger" id="menu-delete-btn">🗑️ Hapus Chat</button>
+  </div>
+
   <div id="workspace" class="workspace">
     <aside class="sidebar">
       <div class="sidebar-top">
         <div class="sidebar-brand-row">
-          <div class="sidebar-title">SimpleFit AI</div>
+          <div class="sidebar-title">Simple Fit AI</div>
         </div>
         <button id="new-chat-btn" class="new-chat-btn" type="button">+ Percakapan Baru</button>
         <input id="search-history" class="search-history" type="text" placeholder="Cari riwayat chat..." />
       </div>
-      <div class="history-label">Riwayat Sesi</div>
-      <div id="history-list" class="history-list"></div>
+
+      <div class="history-scroll">
+        <div class="history-section-label">
+          <span>Disematkan</span>
+          <span id="pinned-count">0</span>
+        </div>
+        <div id="pinned-list" class="history-list"></div>
+
+        <div class="history-section-label">
+          <span>Riwayat Sesi</span>
+          <span id="recent-count">0</span>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
     </aside>
 
-    <main class="chat-shell">
+    <main class="chat-shell" id="chat-shell">
       <div class="header">
         <div class="header-left">
           <button id="toggle-sidebar-btn" class="toggle-btn" type="button" title="Buka / Tutup History">☰</button>
           <div class="pulse-dot"></div>
           <div>
-            <div class="header-title">SimpleFit Kendari</div>
-            <div class="header-sub">Komunitas Sehat &amp; Olahraga • Weight &amp; Sport Nutrition • Evan</div>
+            <div class="header-title">Simple Fit</div>
+            <div class="header-sub">
+              <span>Komunitas Sehat dan Olahraga • Weight &amp; Sport Nutrition • Evan</span>
+              <span class="sub-sep">|</span>
+              <span class="sub-highlight">Nutrition &amp; Community</span>
+            </div>
           </div>
         </div>
-        <div class="badge-hub">Nutrition AI Hub</div>
+        <div class="badge-hub">Nutrition &amp; Community</div>
       </div>
 
       <div class="content-stage">
-        <!-- Empty / Welcome Screen Before Any Chat Starts -->
         <section id="welcome-hero" class="welcome-hero">
-          <div class="hero-kicker">SimpleFit Kendari • Live AI Assistant</div>
+          <div class="hero-kicker">Simple Fit • Live AI Assistant</div>
           <h1 class="hero-heading">
             <span>Halo</span>
             <span class="hero-arrow">→</span>
             <span class="hero-pill-word">Kamu</span>
           </h1>
           <p class="hero-sub">
-            Selamat datang di <b>Nutrition AI Hub</b> bersama Evan. Kamu bisa tanya apa saja, mulai dari
+            Selamat datang di <b>Nutrition &amp; Community</b> bersama Evan. Kamu bisa tanya apa saja, mulai dari
             <span id="rotating-topic" class="typing-badge">Weight Management</span> hingga obrolan santai harian!
           </p>
 
           <div class="suggestion-grid">
-            <button type="button" class="suggest-card" data-prompt="Halo! Ceritakan tentang komunitas SimpleFit Kendari dan cara ikut olahraga bareng Evan.">
+            <button type="button" class="suggest-card" data-prompt="Halo! Ceritakan tentang komunitas Simple Fit dan cara ikut olahraga bareng Evan.">
               <span class="card-tag tag-cyan">Komunitas</span>
-              <div class="card-title">Gabung SimpleFit Kendari</div>
-              <div class="card-desc">Kenalan dengan aktivitas olahraga &amp; hidup sehat bareng Evan di Kendari.</div>
+              <div class="card-title">Gabung Simple Fit</div>
+              <div class="card-desc">Kenalan dengan aktivitas olahraga &amp; hidup sehat bareng Evan.</div>
             </button>
 
-            <button type="button" class="suggest-card" data-prompt="Bagaimana cara kerja program Weight Management di SimpleFit untuk menurunkan atau menaikkan berat badan?">
+            <button type="button" class="suggest-card" data-prompt="Bagaimana cara kerja program Weight Management di Simple Fit untuk menurunkan atau menaikkan berat badan?">
               <span class="card-tag tag-pink">Weight Management</span>
               <div class="card-title">Atur Berat Badan Ideal</div>
               <div class="card-desc">Panduan pola makan sehat, kalori harian, &amp; pendampingan nutrisi.</div>
@@ -923,7 +1147,6 @@
           </div>
         </section>
 
-        <!-- Active Chat Messages Container -->
         <div id="messages" class="messages hidden"></div>
       </div>
 
@@ -931,8 +1154,8 @@
         <div class="quick-chips">
           <button type="button" class="chip-btn" data-prompt="Apa manfaat sarapan tinggi protein untuk energi seharian?">Sarapan Sehat</button>
           <button type="button" class="chip-btn" data-prompt="Tips olahraga ringan 30 menit untuk pemula di rumah">Tips Olahraga</button>
-          <button type="button" class="chip-btn" data-prompt="Bagaimana cara bergabung di komunitas SimpleFit Kendari?">Gabung Komunitas</button>
-          <button type="button" class="chip-btn" data-prompt="Info paket & harga produk Herbalife di SimpleFit">Info Paket &amp; Harga</button>
+          <button type="button" class="chip-btn" data-prompt="Bagaimana cara bergabung di komunitas Simple Fit?">Gabung Komunitas</button>
+          <button type="button" class="chip-btn" data-prompt="Info paket & harga produk Herbalife di Simple Fit">Info Paket &amp; Harga</button>
         </div>
         <div class="input-bubble-wrap">
           <input id="prompt-input" type="text" placeholder="Ketik pesan apa saja atau pilih saran di atas..." autocomplete="off" required />
@@ -944,18 +1167,20 @@
 
   <script>
     const WEBHOOK_URL = "https://n8n-hpmeqkzw1g43.eu7.sumopod.my.id/webhook/netlify-chat";
-    // Ganti 6285328515304 dengan nomor WhatsApp pribadi Evan (tanpa tanda + atau spasi)
     const WHATSAPP_NUMBER = "6285328515304";
-    // Setiap berapa giliran chat (user turn) bot diajak balik menanyakan nutrition bila topik sedang di luar nutrition
     const NUTRITION_CHECK_INTERVAL = 3;
 
-    const STORAGE_KEY = "simplefit_nutrition_hub_sessions_v2";
+    const STORAGE_KEY = "simplefit_nutrition_hub_sessions_v3";
 
     const workspaceEl = document.getElementById("workspace");
+    const chatShellEl = document.getElementById("chat-shell");
     const toggleBtn = document.getElementById("toggle-sidebar-btn");
     const newChatBtn = document.getElementById("new-chat-btn");
     const searchHistoryEl = document.getElementById("search-history");
+    const pinnedListEl = document.getElementById("pinned-list");
     const historyListEl = document.getElementById("history-list");
+    const pinnedCountEl = document.getElementById("pinned-count");
+    const recentCountEl = document.getElementById("recent-count");
     const welcomeHeroEl = document.getElementById("welcome-hero");
     const messagesEl = document.getElementById("messages");
     const formEl = document.getElementById("chat-form");
@@ -963,9 +1188,16 @@
     const btnEl = document.getElementById("send-btn");
     const rotatingTopicEl = document.getElementById("rotating-topic");
 
-    // Generate ambient floating neon particles
+    const sessionMenuEl = document.getElementById("session-menu");
+    const menuPinBtn = document.getElementById("menu-pin-btn");
+    const menuRenameBtn = document.getElementById("menu-rename-btn");
+    const menuDeleteBtn = document.getElementById("menu-delete-btn");
+
+    let activeMenuSessionId = null;
+
+    // Ambient floating neon particles
     const particlesEl = document.getElementById("particles");
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 20; i++) {
       const p = document.createElement("span");
       p.className = "particle";
       p.style.left = `${Math.random() * 100}%`;
@@ -982,7 +1214,7 @@
     const topics = [
       "Weight Management",
       "Sport Nutrition",
-      "Komunitas Sehat Kendari",
+      "Nutrition & Community",
       "Gaya Hidup Aktif",
       "Tanya Apa Saja"
     ];
@@ -998,10 +1230,41 @@
       }
     }, 2600);
 
+    // Interactive cursor glow & click spark burst ("Alay Mode")
+    const cursorTrailEl = document.getElementById("cursor-trail");
+    window.addEventListener("mousemove", (e) => {
+      if (cursorTrailEl) {
+        cursorTrailEl.style.left = `${e.clientX}px`;
+        cursorTrailEl.style.top = `${e.clientY}px`;
+      }
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (chatShellEl && window.innerWidth > 900) {
+        chatShellEl.style.transform = `rotateY(${nx * 1.1}deg) rotateX(${-ny * 1.1}deg)`;
+      }
+    });
+
+    window.addEventListener("click", (e) => {
+      for (let i = 0; i < 6; i++) {
+        const spark = document.createElement("span");
+        spark.className = "spark-burst";
+        const angle = (Math.PI * 2 * i) / 6;
+        const dist = 24 + Math.random() * 18;
+        spark.style.left = `${e.clientX}px`;
+        spark.style.top = `${e.clientY}px`;
+        spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        if (i % 2 === 1) spark.style.background = "var(--magenta)";
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 680);
+      }
+    });
+
     function createBlankSession() {
       return {
         id: crypto.randomUUID(),
         title: "Percakapan Baru",
+        pinned: false,
         userTurns: 0,
         messages: []
       };
@@ -1013,6 +1276,13 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
+            parsed.sessions = parsed.sessions.map((s) => ({
+              id: s.id || crypto.randomUUID(),
+              title: s.title || "Percakapan Baru",
+              pinned: Boolean(s.pinned),
+              userTurns: Number(s.userTurns || 0),
+              messages: Array.isArray(s.messages) ? s.messages : []
+            }));
             return parsed;
           }
         }
@@ -1034,25 +1304,147 @@
       return state.sessions.find((s) => s.id === state.activeId) || state.sessions[0];
     }
 
+    function closeSessionMenu() {
+      sessionMenuEl.classList.remove("open");
+      activeMenuSessionId = null;
+      document.querySelectorAll(".more-btn.open").forEach((b) => b.classList.remove("open"));
+    }
+
+    function openSessionMenu(sessionId, anchorEl) {
+      const target = state.sessions.find((s) => s.id === sessionId);
+      if (!target) return;
+
+      if (activeMenuSessionId === sessionId && sessionMenuEl.classList.contains("open")) {
+        closeSessionMenu();
+        return;
+      }
+
+      closeSessionMenu();
+      activeMenuSessionId = sessionId;
+      anchorEl.classList.add("open");
+      menuPinBtn.textContent = target.pinned ? "📌 Lepas Sematan" : "📌 Sematkan";
+
+      const rect = anchorEl.getBoundingClientRect();
+      sessionMenuEl.style.top = `${Math.min(rect.bottom + 4, window.innerHeight - 130)}px`;
+      sessionMenuEl.style.left = `${Math.min(rect.left - 110, window.innerWidth - 175)}px`;
+      sessionMenuEl.classList.add("open");
+    }
+
+    function buildHistoryRow(sess) {
+      const row = document.createElement("div");
+      row.className = `history-row ${sess.id === state.activeId ? "active" : ""}`;
+
+      const selectBtn = document.createElement("button");
+      selectBtn.type = "button";
+      selectBtn.className = "history-select-btn";
+      selectBtn.innerHTML = `${sess.pinned ? '<span class="pin-indicator">📌</span>' : ""}${escapeHtml(sess.title || "Percakapan Baru")}`;
+      selectBtn.addEventListener("click", () => {
+        closeSessionMenu();
+        state.activeId = sess.id;
+        saveSessions();
+        renderHistoryList();
+        renderStage();
+      });
+
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "more-btn";
+      moreBtn.title = "Opsi Chat";
+      moreBtn.textContent = "⋮";
+      moreBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openSessionMenu(sess.id, moreBtn);
+      });
+
+      row.appendChild(selectBtn);
+      row.appendChild(moreBtn);
+      return row;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function renderHistoryList() {
       const query = (searchHistoryEl.value || "").toLowerCase().trim();
+      const filtered = state.sessions.filter((sess) =>
+        (sess.title || "").toLowerCase().includes(query)
+      );
+
+      const pinnedSessions = filtered.filter((s) => s.pinned);
+      const recentSessions = filtered.filter((s) => !s.pinned);
+
+      pinnedCountEl.textContent = String(pinnedSessions.length);
+      recentCountEl.textContent = String(recentSessions.length);
+
+      pinnedListEl.innerHTML = "";
+      if (pinnedSessions.length === 0) {
+        pinnedListEl.innerHTML = '<div class="empty-history-note">Belum ada chat disematkan</div>';
+      } else {
+        pinnedSessions.forEach((sess) => pinnedListEl.appendChild(buildHistoryRow(sess)));
+      }
+
       historyListEl.innerHTML = "";
-      state.sessions
-        .filter((sess) => (sess.title || "").toLowerCase().includes(query))
-        .forEach((sess) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `history-item ${sess.id === state.activeId ? "active" : ""}`;
-          btn.textContent = sess.title || "Percakapan Baru";
-          btn.addEventListener("click", () => {
-            state.activeId = sess.id;
-            saveSessions();
-            renderHistoryList();
-            renderStage();
-          });
-          historyListEl.appendChild(btn);
-        });
+      if (recentSessions.length === 0) {
+        historyListEl.innerHTML = '<div class="empty-history-note">Tidak ada riwayat sesi</div>';
+      } else {
+        recentSessions.forEach((sess) => historyListEl.appendChild(buildHistoryRow(sess)));
+      }
     }
+
+    menuPinBtn.addEventListener("click", () => {
+      if (!activeMenuSessionId) return;
+      const sess = state.sessions.find((s) => s.id === activeMenuSessionId);
+      if (sess) {
+        sess.pinned = !sess.pinned;
+        saveSessions();
+        renderHistoryList();
+      }
+      closeSessionMenu();
+    });
+
+    menuRenameBtn.addEventListener("click", () => {
+      if (!activeMenuSessionId) return;
+      const sess = state.sessions.find((s) => s.id === activeMenuSessionId);
+      if (sess) {
+        const nextTitle = window.prompt("Masukkan nama baru untuk chat ini:", sess.title || "Percakapan Baru");
+        if (nextTitle !== null && nextTitle.trim() !== "") {
+          sess.title = nextTitle.trim().slice(0, 60);
+          saveSessions();
+          renderHistoryList();
+        }
+      }
+      closeSessionMenu();
+    });
+
+    menuDeleteBtn.addEventListener("click", () => {
+      if (!activeMenuSessionId) return;
+      const idx = state.sessions.findIndex((s) => s.id === activeMenuSessionId);
+      if (idx !== -1) {
+        state.sessions.splice(idx, 1);
+        if (state.sessions.length === 0) {
+          const fresh = createBlankSession();
+          state.sessions.push(fresh);
+          state.activeId = fresh.id;
+        } else if (state.activeId === activeMenuSessionId) {
+          state.activeId = state.sessions[0].id;
+        }
+        saveSessions();
+        renderHistoryList();
+        renderStage();
+      }
+      closeSessionMenu();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!sessionMenuEl.contains(e.target) && !e.target.closest(".more-btn")) {
+        closeSessionMenu();
+      }
+    });
 
     function appendMessageDom(msg) {
       const div = document.createElement("div");
@@ -1060,7 +1452,7 @@
       div.textContent = msg.text;
 
       if (msg.sender === "bot" && msg.showWa) {
-        const waText = encodeURIComponent("Halo Evan, saya ingin tanya detail harga & program SimpleFit / Herbalife.");
+        const waText = encodeURIComponent("Halo Evan, saya ingin tanya detail harga & program Simple Fit / Herbalife.");
         const link = document.createElement("a");
         link.className = "wa-btn";
         link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
@@ -1091,14 +1483,33 @@
       }
     }
 
+    function extractReplyText(data) {
+      if (!data) return "";
+      if (typeof data === "string") return data;
+      if (Array.isArray(data) && data.length > 0) {
+        return extractReplyText(data[0]);
+      }
+      return (
+        data.reply ||
+        data.output ||
+        data.text ||
+        data.message ||
+        data.response ||
+        (data.data && extractReplyText(data.data)) ||
+        ""
+      );
+    }
+
     async function sendMessage(rawText) {
       const text = rawText.trim();
       if (!text) return;
 
+      closeSessionMenu();
+
       const active = getActiveSession();
       active.userTurns = (active.userTurns || 0) + 1;
       if (active.title === "Percakapan Baru") {
-        active.title = text.slice(0, 30);
+        active.title = text.slice(0, 34);
       }
 
       const asksPrice = /harga|berapa|biaya|paket|diskon|beli|order|price|cost/i.test(text);
@@ -1120,13 +1531,20 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: text,
+            chatInput: text,
             sessionId: active.id,
             turnCount: active.userTurns,
             remindNutrition: shouldPromptNutritionCheck
           })
         });
-        const data = await res.json();
-        const reply = data.reply || "Tidak ada balasan dari server.";
+
+        const rawBody = await res.text();
+        let parsedData = rawBody;
+        try {
+          parsedData = JSON.parse(rawBody);
+        } catch (_) {}
+
+        const reply = extractReplyText(parsedData) || (res.ok ? "Balasan kosong diterima dari server." : `Server merespons status ${res.status}.`);
         loadingEl.remove();
         const botMsg = { sender: "bot", text: reply, showWa: asksPrice || /whatsapp|wa/i.test(reply) };
         active.messages.push(botMsg);
@@ -1145,6 +1563,7 @@
     });
 
     newChatBtn.addEventListener("click", () => {
+      closeSessionMenu();
       const fresh = createBlankSession();
       state.sessions.unshift(fresh);
       state.activeId = fresh.id;
