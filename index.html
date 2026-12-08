@@ -14,7 +14,6 @@
       scrollbar-color: #22d3ee rgba(17, 13, 36, 0.45);
     }
 
-    /* Custom Cyberpunk Neon Scrollbar (WebKit / Chrome / Edge) */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -39,13 +38,11 @@
       box-shadow: 0 0 14px rgba(244, 63, 94, 0.85);
     }
 
-    ::-webkit-scrollbar-button {
+    ::-webkit-scrollbar-button,
+    ::-webkit-scrollbar-corner {
       display: none;
       width: 0;
       height: 0;
-    }
-
-    ::-webkit-scrollbar-corner {
       background: transparent;
     }
 
@@ -61,6 +58,7 @@
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background-color: var(--base-bg);
       color: #f8fafc;
@@ -71,7 +69,7 @@
       overflow: hidden;
     }
 
-    /* Balanced Cyberpunk Stage */
+    /* Futuristic Cyber Stage */
     .cyber-stage {
       position: fixed;
       inset: 0;
@@ -142,7 +140,7 @@
       pointer-events: none;
     }
 
-    /* 3D Holographic Kinetic Sculptures (Replaces basic spinning rings & cube) */
+    /* 3D Holographic Kinetic Sculptures */
     .kinetic-layer {
       position: fixed;
       inset: 0;
@@ -152,7 +150,6 @@
       overflow: hidden;
     }
 
-    /* 1. 3D Gyroscopic Astrolabe Core (Top-Left) */
     .holo-gyro {
       position: absolute;
       top: 5%;
@@ -216,7 +213,6 @@
     .prism-plane.p2 { transform: rotateY(60deg) rotateX(25deg); border-color: rgba(244, 63, 94, 0.6); }
     .prism-plane.p3 { transform: rotateY(120deg) rotateX(25deg); border-color: rgba(251, 191, 36, 0.6); }
 
-    /* 2. 3D Crystalline Octahedron / Diamond (Top-Right) */
     .holo-crystal {
       position: absolute;
       top: 9%;
@@ -252,7 +248,6 @@
     .crystal-facet.bot-3 { transform: rotateY(180deg) rotateX(146deg); border-bottom-color: rgba(251, 191, 36, 0.18); }
     .crystal-facet.bot-4 { transform: rotateY(270deg) rotateX(146deg); border-bottom-color: rgba(168, 85, 247, 0.22); }
 
-    /* 3. 3D Helix DNA / Energy Ribbon (Bottom-Right) */
     .holo-helix {
       position: absolute;
       bottom: 6%;
@@ -421,43 +416,58 @@
       100% { transform: translateY(-85vh) scale(1.2); opacity: 0; }
     }
 
-    /* Main Workspace */
+    /* Main Workspace — Sidebar is CLOSED by default on all viewports until toggled */
     .workspace {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1060px;
+      max-width: 980px;
       height: 88vh;
+      height: 88dvh;
       max-height: 820px;
       display: flex;
-      gap: 16px;
+      justify-content: center;
+      gap: 0;
       padding: 0 16px;
+      transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Sidebar */
+    .workspace.sidebar-open {
+      max-width: 1080px;
+      gap: 16px;
+    }
+
+    /* Dimmed Backdrop when Drawer is Open */
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    /* Sidebar (Hidden by Default for Clean Initial Launch) */
     .sidebar {
-      width: 280px;
-      flex-shrink: 0;
-      background: linear-gradient(155deg, rgba(64, 51, 112, 0.56) 0%, rgba(36, 28, 68, 0.64) 100%);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border-top: 1px solid rgba(255, 255, 255, 0.24);
-      border-left: 1px solid rgba(34, 211, 238, 0.34);
-      border-right: 1px solid rgba(244, 63, 94, 0.28);
-      border-bottom: 1px solid rgba(251, 191, 36, 0.26);
-      border-radius: 24px;
-      box-shadow: 0 20px 46px rgba(10, 6, 24, 0.45);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
-    }
-
-    .workspace.sidebar-closed .sidebar {
       width: 0;
       opacity: 0;
       border-width: 0;
       pointer-events: none;
+      flex-shrink: 0;
+      background: linear-gradient(155deg, rgba(64, 51, 112, 0.62) 0%, rgba(36, 28, 68, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-radius: 24px;
+      box-shadow: 0 20px 46px rgba(10, 6, 24, 0.48);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .workspace.sidebar-open .sidebar {
+      width: 280px;
+      opacity: 1;
+      pointer-events: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      border-left: 1px solid rgba(34, 211, 238, 0.34);
+      border-right: 1px solid rgba(244, 63, 94, 0.28);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.26);
     }
 
     .sidebar-top {
@@ -468,6 +478,12 @@
       gap: 10px;
     }
 
+    .sidebar-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
     .sidebar-title {
       font-family: "Orbitron", "Cinzel", sans-serif;
       font-size: 13px;
@@ -475,6 +491,25 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--cyan);
+    }
+
+    .sidebar-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-close-btn:hover {
+      border-color: var(--magenta);
+      color: #fda4af;
     }
 
     .new-chat-btn {
@@ -668,6 +703,7 @@
     .chat-shell {
       flex: 1;
       min-width: 0;
+      width: 100%;
       background: linear-gradient(155deg, rgba(66, 53, 116, 0.54) 0%, rgba(37, 29, 70, 0.62) 100%);
       backdrop-filter: blur(24px) saturate(142%);
       -webkit-backdrop-filter: blur(24px) saturate(142%);
@@ -713,7 +749,7 @@
 
     /* Header */
     .header {
-      padding: 15px 20px;
+      padding: 13px 18px;
       background: rgba(255, 255, 255, 0.06);
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
@@ -725,30 +761,31 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
     .toggle-btn {
-      width: 35px;
-      height: 35px;
+      width: 36px;
+      height: 36px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1px solid rgba(34, 211, 238, 0.36);
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       flex-shrink: 0;
     }
 
     .toggle-btn:hover {
-      transform: scale(1.05);
+      transform: scale(1.06);
       border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
     }
 
     .pulse-dot {
@@ -768,24 +805,39 @@
 
     .header-title {
       font-family: "Orbitron", "Cinzel", sans-serif;
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 1px;
       color: #ffffff;
     }
 
     .header-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       letter-spacing: 0.4px;
       color: var(--champagne);
       margin-top: 2px;
     }
 
+    .header-status-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      flex-shrink: 0;
+    }
+
     /* Content Stage */
     .content-stage {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       padding-right: 4px;
@@ -793,14 +845,14 @@
 
     /* Centerpiece Welcome Screen */
     .welcome-hero {
-      flex: 1;
-      padding: 18px 26px 14px;
+      padding: 16px 22px 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       animation: fadeSlideUp 0.45s ease-out;
+      min-height: 100%;
     }
 
     .welcome-hero.hidden {
@@ -815,13 +867,14 @@
     /* Interactive 3D Cyber Emblem */
     .glam-emblem {
       position: relative;
-      width: 66px;
-      height: 66px;
-      margin-bottom: 12px;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .emblem-ring-outer {
@@ -873,7 +926,7 @@
 
     .hero-heading {
       font-family: "Orbitron", "Cinzel", sans-serif;
-      font-size: 34px;
+      font-size: 30px;
       font-weight: 800;
       line-height: 1.18;
       margin: 0 0 8px;
@@ -911,12 +964,74 @@
       font-size: 13px;
       line-height: 1.5;
       color: rgba(248, 250, 252, 0.88);
-      margin: 0 0 18px;
+      margin: 0 0 14px;
     }
 
     .typing-badge {
       color: var(--cyan);
       font-weight: 700;
+    }
+
+    /* Interactive Futuristic Nutrition Goal Selector */
+    .goal-selector-bar {
+      width: 100%;
+      max-width: 630px;
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      border-radius: 18px;
+      background: rgba(17, 13, 36, 0.48);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.08);
+    }
+
+    .goal-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .goal-telemetry {
+      font-family: "Orbitron", sans-serif;
+      font-size: 10px;
+      color: var(--cyan);
+    }
+
+    .goal-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .goal-pill {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .goal-pill:hover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .goal-pill.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(244, 63, 94, 0.26));
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+      color: #ffffff;
     }
 
     /* Translucent Neon Glass Cards */
@@ -925,13 +1040,13 @@
       max-width: 630px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
     }
 
     .suggest-card {
       position: relative;
       overflow: hidden;
-      padding: 15px 16px;
+      padding: 14px 15px;
       border-radius: 18px;
       text-align: left;
       cursor: pointer;
@@ -976,7 +1091,7 @@
       font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--champagne);
     }
 
@@ -998,8 +1113,7 @@
 
     /* Active Chat Messages */
     .messages {
-      flex: 1;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1010,12 +1124,12 @@
     }
 
     .bubble {
-      max-width: 80%;
+      max-width: 82%;
       padding: 13px 16px;
       border-radius: 20px;
       font-size: 13.5px;
-      line-height: 1.56;
-      white-space: pre-wrap;
+      line-height: 1.62;
+      overflow-wrap: anywhere;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1038,8 +1152,17 @@
       box-shadow: 0 10px 24px rgba(10, 6, 24, 0.34);
     }
 
+    .bubble.bot p {
+      margin: 0 0 10px;
+    }
+
+    .bubble.bot p:last-child {
+      margin-bottom: 0;
+    }
+
     .bubble.user {
       align-self: flex-end;
+      white-space: pre-wrap;
       background: linear-gradient(145deg, rgba(244, 63, 94, 0.34), rgba(168, 85, 247, 0.24));
       border-top: 1px solid rgba(255, 255, 255, 0.3);
       border-right: 2.5px solid #fda4af;
@@ -1068,9 +1191,10 @@
 
     /* Bottom Translucent Input Dock */
     .input-dock {
-      padding: 11px 16px 14px;
+      padding: 10px 14px 14px;
       background: rgba(255, 255, 255, 0.05);
       border-top: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
     }
 
     .quick-chips {
@@ -1079,6 +1203,7 @@
       margin-bottom: 9px;
       overflow-x: auto;
       padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .chip-btn {
@@ -1091,6 +1216,7 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.16s ease;
     }
 
@@ -1104,7 +1230,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 6px 6px 16px;
+      padding: 5px 5px 5px 14px;
       border-radius: 22px;
       background: rgba(255, 255, 255, 0.12);
       border-top: 1px solid rgba(255, 255, 255, 0.3);
@@ -1116,12 +1242,13 @@
 
     input#prompt-input {
       flex: 1;
+      min-width: 0;
       border: none;
       background: transparent;
       color: #ffffff;
-      font-size: 13.5px;
+      font-size: 14px;
       outline: none;
-      padding: 6px 4px;
+      padding: 6px 2px;
     }
 
     input#prompt-input::placeholder {
@@ -1129,7 +1256,7 @@
     }
 
     .send-btn {
-      padding: 9px 18px;
+      padding: 9px 16px;
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 16px;
       background: linear-gradient(135deg, var(--magenta), var(--violet));
@@ -1139,6 +1266,7 @@
       letter-spacing: 0.6px;
       text-transform: uppercase;
       cursor: pointer;
+      flex-shrink: 0;
       box-shadow: 0 4px 14px rgba(244, 63, 94, 0.3);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
@@ -1153,31 +1281,95 @@
       cursor: not-allowed;
     }
 
+    /* Mobile Drawer & Layout Fixes */
     @media (max-width: 760px) {
-      .workspace {
-        height: 92vh;
-        padding: 0 10px;
+      body {
+        padding: 8px;
       }
+
+      .workspace,
+      .workspace.sidebar-open {
+        width: 100%;
+        max-width: 100%;
+        height: calc(100dvh - 16px);
+        max-height: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 24;
+        background: rgba(8, 5, 20, 0.62);
+        backdrop-filter: blur(4px);
+      }
+
+      .workspace.sidebar-open .sidebar-backdrop {
+        display: block;
+      }
+
       .sidebar {
-        position: absolute;
+        position: fixed;
         left: 10px;
-        top: 0;
-        bottom: 0;
-        z-index: 20;
-        background: rgba(43, 33, 82, 0.94);
-      }
-      .workspace.sidebar-closed .sidebar {
-        width: 0;
+        top: 10px;
+        bottom: 10px;
+        width: min(290px, 84vw);
+        z-index: 25;
+        background: rgba(34, 25, 68, 0.96);
+        transform: translateX(-115%);
         opacity: 0;
+        pointer-events: none;
       }
-      .suggestion-grid {
+
+      .workspace.sidebar-open .sidebar {
+        transform: translateX(0);
+        opacity: 1;
+        width: min(290px, 84vw);
+        pointer-events: auto;
+      }
+
+      .chat-shell {
+        width: 100%;
+        height: 100%;
+        border-radius: 22px;
+      }
+
+      .header-status-pill {
+        display: none;
+      }
+
+      .welcome-hero {
+        justify-content: flex-start;
+        padding: 14px 14px 18px;
+      }
+
+      .goal-pills {
         grid-template-columns: 1fr;
       }
-      .hero-heading {
-        font-size: 26px;
+
+      .suggestion-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
       }
-      .holo-crystal, .holo-gyro {
-        transform: scale(0.72);
+
+      .suggest-card {
+        padding: 12px 13px;
+        border-radius: 15px;
+      }
+
+      .hero-heading {
+        font-size: 24px;
+      }
+
+      .bubble {
+        max-width: 90%;
+        font-size: 13px;
+      }
+
+      .holo-crystal, .holo-gyro, .holo-helix, .cursor-trail {
+        display: none;
       }
     }
   </style>
@@ -1196,7 +1388,6 @@
 
   <!-- 3D Holographic Kinetic Sculptures -->
   <div class="kinetic-layer" aria-hidden="true">
-    <!-- Top-Left 3D Gyroscope + Floating Prism -->
     <div class="holo-gyro">
       <div class="gyro-ring r1"></div>
       <div class="gyro-ring r2"></div>
@@ -1208,7 +1399,6 @@
       </div>
     </div>
 
-    <!-- Top-Right 3D Crystalline Octahedron -->
     <div class="holo-crystal">
       <div class="crystal-facet top-1"></div>
       <div class="crystal-facet top-2"></div>
@@ -1220,7 +1410,6 @@
       <div class="crystal-facet bot-4"></div>
     </div>
 
-    <!-- Bottom-Right 3D Orbital Energy Ring & Glowing Nodes -->
     <div class="holo-helix">
       <div class="helix-orbit-1"><span class="orbit-node"></span></div>
       <div class="helix-orbit-2"><span class="orbit-node"></span></div>
@@ -1234,10 +1423,16 @@
     <button type="button" class="menu-action-btn danger" id="menu-delete-btn">🗑️ Hapus Chat</button>
   </div>
 
+  <!-- Default: sidebar CLOSED until user clicks ☰ -->
   <div id="workspace" class="workspace">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
     <aside class="sidebar">
       <div class="sidebar-top">
-        <div class="sidebar-title">Simple Fit</div>
+        <div class="sidebar-header-row">
+          <div class="sidebar-title">Simple Fit</div>
+          <button id="sidebar-close-btn" class="sidebar-close-btn" type="button" title="Tutup Riwayat">✕</button>
+        </div>
         <button id="new-chat-btn" class="new-chat-btn" type="button">+ Percakapan Baru</button>
         <input id="search-history" class="search-history" type="text" placeholder="Cari riwayat chat..." />
       </div>
@@ -1260,18 +1455,19 @@
     <main class="chat-shell" id="chat-shell">
       <div class="header">
         <div class="header-left">
-          <button id="toggle-sidebar-btn" class="toggle-btn" type="button" title="Buka / Tutup History">☰</button>
+          <button id="toggle-sidebar-btn" class="toggle-btn" type="button" title="Buka / Tutup Riwayat Chat" aria-label="Buka atau Tutup Riwayat Chat">☰</button>
           <div class="pulse-dot"></div>
           <div>
             <div class="header-title">Simple Fit</div>
             <div class="header-sub">Nutrition &amp; Community</div>
           </div>
         </div>
+        <div class="header-status-pill" id="active-goal-badge">MODE: WEIGHT &amp; WELLNESS</div>
       </div>
 
-      <div class="content-stage">
+      <div class="content-stage" id="content-stage">
         <section id="welcome-hero" class="welcome-hero">
-          <div class="glam-emblem" id="glam-emblem" title="Klik untuk efek cyber pulse" aria-hidden="true">
+          <div class="glam-emblem" id="glam-emblem" title="Klik untuk aktivasi Cyber Pulse" aria-hidden="true">
             <div class="emblem-ring-outer"></div>
             <div class="emblem-ring-inner"></div>
             <div class="emblem-core"><span>SF</span></div>
@@ -1283,32 +1479,45 @@
             <span class="hero-pill-word">Kamu</span>
           </h1>
           <p class="hero-sub">
-            Ngobrol santai atau tanya apa saja seputar <span id="rotating-topic" class="typing-badge">Weight Management</span> bareng admin Simple Fit.
+            Konsultasi cerdas &amp; obrolan sehat seputar <span id="rotating-topic" class="typing-badge">Weight Management</span> bersama tim Simple Fit.
           </p>
 
+          <!-- Interactive Nutrition Target Calibration -->
+          <div class="goal-selector-bar">
+            <div class="goal-bar-top">
+              <span>Pilih Fokus Nutrisi Kamu</span>
+              <span class="goal-telemetry" id="goal-telemetry">TARGET: IDEAL WEIGHT</span>
+            </div>
+            <div class="goal-pills">
+              <button type="button" class="goal-pill active" data-goal="WEIGHT MANAGEMENT" data-telemetry="TARGET: IDEAL WEIGHT" data-prompt="Saya ingin fokus pada program Weight Management untuk mencapai berat badan ideal. Bagaimana langkah awalnya?">⚖️ Berat Badan Ideal</button>
+              <button type="button" class="goal-pill" data-goal="SPORT NUTRITION" data-telemetry="TARGET: PEAK STAMINA" data-prompt="Saya ingin meningkatkan stamina dan pemulihan otot lewat Sport Nutrition. Rekomendasi nutrisinya bagaimana?">⚡ Stamina &amp; Olahraga</button>
+              <button type="button" class="goal-pill" data-goal="DAILY ENERGY" data-telemetry="TARGET: VITALITY BOOST" data-prompt="Saya ingin memperbaiki pola sarapan dan energi harian agar tidak mudah lemas. Bisa dibantu panduannya?">✨ Energi Harian</button>
+            </div>
+          </div>
+
           <div class="suggestion-grid">
-            <button type="button" class="suggest-card" data-prompt="Halo! Ceritakan tentang komunitas Simple Fit dan cara ikut olahraga bareng Evan.">
+            <button type="button" class="suggest-card" data-prompt="Halo! Ceritakan tentang komunitas Simple Fit dan bagaimana cara ikut sesi olahraga bersama Evan.">
               <span class="card-kicker cyan">Komunitas</span>
-              <div class="card-title">Gabung Simple Fit</div>
-              <div class="card-desc">Kenalan dengan aktivitas olahraga &amp; hidup sehat bareng Evan.</div>
+              <div class="card-title">Gabung Komunitas Simple Fit</div>
+              <div class="card-desc">Kenalan dengan aktivitas olahraga &amp; gaya hidup sehat bersama Evan.</div>
             </button>
 
-            <button type="button" class="suggest-card" data-prompt="Bagaimana cara kerja program Weight Management di Simple Fit untuk menurunkan atau menaikkan berat badan?">
+            <button type="button" class="suggest-card" data-prompt="Bagaimana cara kerja program Weight Management di Simple Fit untuk menurunkan atau menaikkan berat badan secara sehat?">
               <span class="card-kicker pink">Weight Management</span>
               <div class="card-title">Atur Berat Badan Ideal</div>
-              <div class="card-desc">Panduan pola makan sehat, kalori harian, &amp; pendampingan nutrisi.</div>
+              <div class="card-desc">Panduan pola makan seimbang, kalori harian, &amp; pendampingan nutrisi.</div>
             </button>
 
-            <button type="button" class="suggest-card" data-prompt="Nutrisi apa yang cocok untuk Sport Nutrition sebelum dan sesudah olahraga agar energi maksimal?">
+            <button type="button" class="suggest-card" data-prompt="Nutrisi apa yang direkomendasikan untuk Sport Nutrition sebelum dan sesudah latihan fisik?">
               <span class="card-kicker">Sport Nutrition</span>
-              <div class="card-title">Performa &amp; Pemulihan Olahraga</div>
-              <div class="card-desc">Tips hidrasi, protein, dan nutrisi pendukung latihan fisik.</div>
+              <div class="card-title">Performa &amp; Pemulihan Fisik</div>
+              <div class="card-desc">Strategi hidrasi, asupan protein, dan pemulihan energi olahraga.</div>
             </button>
 
-            <button type="button" class="suggest-card" data-prompt="Berapa harga dan paket program nutrisi di Simple Fit?">
+            <button type="button" class="suggest-card" data-prompt="Berapa harga dan pilihan paket program nutrisi di Simple Fit?">
               <span class="card-kicker cyan">Harga &amp; Paket</span>
-              <div class="card-title">Tanya Harga &amp; Paket</div>
-              <div class="card-desc">Khusus info harga &amp; paket, langsung terhubung ke WhatsApp Evan.</div>
+              <div class="card-title">Informasi Harga &amp; Paket</div>
+              <div class="card-desc">Konsultasi paket program langsung terhubung ke WhatsApp Evan.</div>
             </button>
           </div>
         </section>
@@ -1318,13 +1527,13 @@
 
       <form id="chat-form" class="input-dock">
         <div class="quick-chips">
-          <button type="button" class="chip-btn" data-prompt="Apa manfaat sarapan tinggi protein untuk energi seharian?">Sarapan Sehat</button>
-          <button type="button" class="chip-btn" data-prompt="Tips olahraga ringan 30 menit untuk pemula di rumah">Tips Olahraga</button>
-          <button type="button" class="chip-btn" data-prompt="Bagaimana cara bergabung di komunitas Simple Fit?">Gabung Komunitas</button>
+          <button type="button" class="chip-btn" data-prompt="Apa manfaat sarapan tinggi protein untuk menjaga energi seharian?">Sarapan Sehat</button>
+          <button type="button" class="chip-btn" data-prompt="Rekomendasi olahraga ringan 30 menit di rumah untuk pemula">Tips Olahraga</button>
+          <button type="button" class="chip-btn" data-prompt="Bagaimana cara bergabung dengan komunitas Simple Fit?">Gabung Komunitas</button>
           <button type="button" class="chip-btn" data-prompt="Berapa harga paket program nutrisi Simple Fit?">Info Harga</button>
         </div>
         <div class="input-bubble-wrap">
-          <input id="prompt-input" type="text" placeholder="Ketik pesan apa saja..." autocomplete="off" required />
+          <input id="prompt-input" type="text" placeholder="Ketik pertanyaan atau pesan kamu..." autocomplete="off" required />
           <button id="send-btn" class="send-btn" type="submit">Kirim</button>
         </div>
       </form>
@@ -1336,9 +1545,11 @@
     const WHATSAPP_NUMBER = "6285328515304";
     const WHATSAPP_DISPLAY = "0853-2851-5304";
     const NUTRITION_CHECK_INTERVAL = 3;
-    const STORAGE_KEY = "simplefit_nutrition_hub_sessions_v6";
+    const STORAGE_KEY = "simplefit_nutrition_hub_sessions_v7";
 
     const workspaceEl = document.getElementById("workspace");
+    const sidebarBackdropEl = document.getElementById("sidebar-backdrop");
+    const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
     const chatShellEl = document.getElementById("chat-shell");
     const toggleBtn = document.getElementById("toggle-sidebar-btn");
     const newChatBtn = document.getElementById("new-chat-btn");
@@ -1354,6 +1565,8 @@
     const btnEl = document.getElementById("send-btn");
     const rotatingTopicEl = document.getElementById("rotating-topic");
     const emblemEl = document.getElementById("glam-emblem");
+    const goalTelemetryEl = document.getElementById("goal-telemetry");
+    const activeGoalBadgeEl = document.getElementById("active-goal-badge");
 
     const sessionMenuEl = document.getElementById("session-menu");
     const menuPinBtn = document.getElementById("menu-pin-btn");
@@ -1361,10 +1574,24 @@
     const menuDeleteBtn = document.getElementById("menu-delete-btn");
 
     let activeMenuSessionId = null;
+    let selectedNutritionGoal = "WEIGHT MANAGEMENT";
+
+    function isMobileView() {
+      return window.innerWidth <= 760;
+    }
+
+    function setSidebarOpen(open) {
+      if (open) {
+        workspaceEl.classList.add("sidebar-open");
+      } else {
+        workspaceEl.classList.remove("sidebar-open");
+        closeSessionMenu();
+      }
+    }
 
     // Cyber Stardust Particles
     const particlesEl = document.getElementById("particles");
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 22; i++) {
       const p = document.createElement("span");
       p.className = "particle";
       p.style.left = `${Math.random() * 100}%`;
@@ -1386,7 +1613,7 @@
       "Weight Management",
       "Sport Nutrition",
       "Komunitas Sehat",
-      "Obrolan Harian"
+      "Energi & Vitalitas"
     ];
     let topicIdx = 0;
     setInterval(() => {
@@ -1401,6 +1628,7 @@
     }, 2600);
 
     function spawnSparkBurst(x, y, count = 6) {
+      if (isMobileView()) return;
       for (let i = 0; i < count; i++) {
         const spark = document.createElement("span");
         spark.className = "spark-burst";
@@ -1421,6 +1649,7 @@
 
     const cursorTrailEl = document.getElementById("cursor-trail");
     window.addEventListener("mousemove", (e) => {
+      if (isMobileView()) return;
       if (cursorTrailEl) {
         cursorTrailEl.style.left = `${e.clientX}px`;
         cursorTrailEl.style.top = `${e.clientY}px`;
@@ -1444,10 +1673,26 @@
       });
     }
 
-    // Trigger WhatsApp button when user asks for price/packages OR asks for Evan's WhatsApp/contact
+    // Goal Selector Pills
+    document.querySelectorAll(".goal-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".goal-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedNutritionGoal = pill.getAttribute("data-goal") || "WEIGHT MANAGEMENT";
+        const telemetry = pill.getAttribute("data-telemetry") || "TARGET: IDEAL WEIGHT";
+        if (goalTelemetryEl) goalTelemetryEl.textContent = telemetry;
+        if (activeGoalBadgeEl) activeGoalBadgeEl.textContent = `MODE: ${selectedNutritionGoal}`;
+
+        const promptText = pill.getAttribute("data-prompt");
+        if (promptText) {
+          sendMessage(promptText);
+        }
+      });
+    });
+
     function shouldShowWhatsAppCta(userText, botReply = "") {
-      const userAsksFunnel = /\b(harga|berapa\s*(rupiah|rb|ribu|jt|juta|biaya|harganya)?|biaya|tarif|ongkos|paket|price|pricing|cost|mahal|murah|cicilan|order|beli|daftar|join|gabung|konsultasi\s*evan|whatsapp|wa\s*evan|nomor\s*wa|kontak\s*evan|hubungi\s*evan|chat\s*evan)\b/i.test(userText);
-      const botPointsToWa = /\b(whatsapp|wa\s*evan|hubungi\s*evan|chat\s*langsung\s*ke\s*evan|0853)\b/i.test(botReply);
+      const userAsksFunnel = /(harga|berapa\s*(rupiah|rb|ribu|jt|juta|biaya|harganya)?|biaya|tarif|ongkos|paket|price|pricing|cost|mahal|murah|cicilan|order|beli|daftar|join|gabung|konsultasi\s*evan|whatsapp|wa\s*evan|nomor\s*wa|kontak\s*evan|hubungi\s*evan|chat\s*evan)/i.test(userText);
+      const botPointsToWa = /(whatsapp|wa\s*evan|hubungi\s*evan|chat\s*langsung\s*ke\s*evan|0853)/i.test(botReply);
       return userAsksFunnel || botPointsToWa;
     }
 
@@ -1543,6 +1788,7 @@
         saveSessions();
         renderHistoryList();
         renderStage();
+        setSidebarOpen(false);
       });
 
       const moreBtn = document.createElement("button");
@@ -1637,10 +1883,40 @@
       }
     });
 
+    /* Format bot text into clean, spaced paragraphs so replies never look like a cramped wall of text */
+    function formatParagraphsHtml(text) {
+      const normalized = String(text || "").trim();
+      if (!normalized) return "";
+
+      let blocks = normalized.split(/
+{2,}/).map((b) => b.trim()).filter(Boolean);
+
+      // If the backend returned one long single-block paragraph (> 240 chars) with no line breaks, split cleanly every 2 sentences
+      if (blocks.length === 1 && blocks[0].length > 240) {
+        const sentences = blocks[0].match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [blocks[0]];
+        if (sentences.length >= 3) {
+          blocks = [];
+          for (let i = 0; i < sentences.length; i += 2) {
+            blocks.push(sentences.slice(i, i + 2).join(" ").trim());
+          }
+        }
+      }
+
+      return blocks
+        .map((block) => `<p>${escapeHtml(block).replace(/
+/g, "<br>")}</p>`)
+        .join("");
+    }
+
     function appendMessageDom(msg) {
       const div = document.createElement("div");
       div.className = `bubble ${msg.sender}`;
-      div.textContent = msg.text;
+
+      if (msg.sender === "bot") {
+        div.innerHTML = formatParagraphsHtml(msg.text);
+      } else {
+        div.textContent = msg.text;
+      }
 
       if (msg.sender === "bot" && msg.showWa) {
         const waText = encodeURIComponent("Halo Evan, saya ingin konsultasi program & info harga Simple Fit.");
@@ -1650,12 +1926,11 @@
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = `Chat WhatsApp Evan (${WHATSAPP_DISPLAY})`;
-        div.appendChild(document.createElement("br"));
         div.appendChild(link);
       }
 
       messagesEl.appendChild(div);
-      const stage = document.querySelector(".content-stage");
+      const stage = document.getElementById("content-stage");
       stage.scrollTop = stage.scrollHeight;
       return div;
     }
@@ -1698,7 +1973,10 @@
         .replace(/^\s*[-*•#]+\s+/gm, "")
         .replace(/^[-_=]{3,}\s*$/gm, "")
         .replace(/Simple Fit Kendari/gi, "Simple Fit")
-        .replace(/\n{3,}/g, "\n\n")
+        .replace(/
+{3,}/g, "
+
+")
         .trim();
     }
 
@@ -1706,7 +1984,7 @@
       const text = rawText.trim();
       if (!text) return;
 
-      closeSessionMenu();
+      setSidebarOpen(false);
 
       const active = getActiveSession();
       active.userTurns = (active.userTurns || 0) + 1;
@@ -1723,7 +2001,7 @@
 
       inputEl.value = "";
       btnEl.disabled = true;
-      const loadingEl = appendMessageDom({ sender: "bot", text: "Admin Simple Fit sedang membalas...", showWa: false });
+      const loadingEl = appendMessageDom({ sender: "bot", text: "Admin Simple Fit sedang menyiapkan jawaban...", showWa: false });
 
       const shouldPromptNutritionCheck = active.userTurns > 0 && (active.userTurns % NUTRITION_CHECK_INTERVAL === 0);
 
@@ -1736,14 +2014,15 @@
             chatInput: text,
             sessionId: active.id,
             turnCount: active.userTurns,
+            nutritionGoal: selectedNutritionGoal,
             remindNutrition: shouldPromptNutritionCheck,
             adminMode: true,
             isPriceQuestion: userFunnelIntent,
             evanWhatsApp: WHATSAPP_DISPLAY,
             evanWhatsAppLink: `https://wa.me/${WHATSAPP_NUMBER}`,
             roleInstruction: userFunnelIntent
-              ? `User menanyakan harga, paket, atau kontak WhatsApp Evan. Jawab singkat (maksimal 3 kalimat), tanpa tanda bintang/Markdown, dan sertakan nomor WhatsApp resmi Evan: ${WHATSAPP_DISPLAY}.`
-              : `Kamu adalah admin Simple Fit (Nutrition & Community) yang melayani secara online/nasional (JANGAN sebut Simple Fit Kendari). Jawab singkat maksimal 2-4 kalimat tanpa tanda bintang (*) atau simbol Markdown. Layani langsung di chat ini; hanya sebut WhatsApp Evan (${WHATSAPP_DISPLAY}) jika user bertanya tentang harga atau paket.`
+              ? `Kamu adalah konsultan resmi Simple Fit. Gunakan bahasa Indonesia yang profesional, hangat, dan rapi. Pisahkan jawaban menjadi 2 paragraf pendek menggunakan baris kosong (Enter 2x) agar mudah dibaca, tanpa tanda bintang/Markdown. Sertakan nomor WhatsApp resmi Evan: ${WHATSAPP_DISPLAY}.`
+              : `Kamu adalah konsultan resmi Simple Fit (Nutrition & Community) yang melayani secara online/nasional (JANGAN sebut Simple Fit Kendari). Gunakan bahasa Indonesia yang profesional, sopan, dan terstruktur. Pisahkan setiap poin atau bagian jawaban menggunakan baris kosong (Enter 2x) agar tidak menumpuk dalam satu paragraf, maksimal 2-3 paragraf singkat tanpa tanda bintang (*) atau simbol Markdown. Hanya sebut WhatsApp Evan (${WHATSAPP_DISPLAY}) jika user bertanya tentang harga atau paket.`
           })
         });
 
@@ -1763,7 +2042,7 @@
         saveSessions();
         appendMessageDom(botMsg);
       } catch (err) {
-        loadingEl.textContent = "Gagal terhubung ke server.";
+        loadingEl.innerHTML = "<p>Gagal terhubung ke server. Silakan periksa koneksi internet dan coba kembali.</p>";
       } finally {
         btnEl.disabled = false;
         inputEl.focus();
@@ -1771,7 +2050,15 @@
     }
 
     toggleBtn.addEventListener("click", () => {
-      workspaceEl.classList.toggle("sidebar-closed");
+      setSidebarOpen(!workspaceEl.classList.contains("sidebar-open"));
+    });
+
+    sidebarCloseBtn.addEventListener("click", () => {
+      setSidebarOpen(false);
+    });
+
+    sidebarBackdropEl.addEventListener("click", () => {
+      setSidebarOpen(false);
     });
 
     newChatBtn.addEventListener("click", () => {
@@ -1782,6 +2069,7 @@
       saveSessions();
       renderHistoryList();
       renderStage();
+      setSidebarOpen(false);
       inputEl.focus();
     });
 
